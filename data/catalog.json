@@ -24,7 +24,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:56.952516+00:00",
+        "checked_at": "2026-12-21T10:15:55.341212+00:00",
         "status": "unlisted"
       }
     },
@@ -239,7 +239,7 @@
       ],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.082516+00:00",
+        "checked_at": "2026-12-21T10:15:55.341279+00:00",
         "status": "available",
         "slug": "openai/gpt-oss-20b",
         "route": {
@@ -251,7 +251,7 @@
           ],
           "prompt": "1.7E-7",
           "completion": "3.6E-7",
-          "checked_at": "2026-12-21T10:12:57.138781+00:00"
+          "checked_at": "2026-12-21T10:15:55.361961+00:00"
         }
       }
     },
@@ -420,10 +420,17 @@
       ],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.182275+00:00",
-        "status": "unavailable",
+        "checked_at": "2026-12-21T10:15:55.362073+00:00",
+        "status": "available",
         "slug": "qwen/qwen3-30b-a3b-instruct-2507",
-        "reason": "Ingen tilladt vestlig udbyder med verificerbar tekstpris"
+        "route": {
+          "providers": [
+            "Nebius"
+          ],
+          "prompt": "1E-7",
+          "completion": "3E-7",
+          "checked_at": "2026-12-21T10:15:55.379413+00:00"
+        }
       }
     },
     {
@@ -441,10 +448,17 @@
       "license": "other",
       "reason": "Licens kræver manuel vurdering af finjusteringsrettigheder",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.206119+00:00",
-        "status": "unavailable",
+        "checked_at": "2026-12-21T10:15:55.379487+00:00",
+        "status": "available",
         "slug": "nvidia/nemotron-3-nano-30b-a3b",
-        "reason": "Ingen tilladt vestlig udbyder med verificerbar tekstpris"
+        "route": {
+          "providers": [
+            "Nebius"
+          ],
+          "prompt": "6E-8",
+          "completion": "2.4E-7",
+          "checked_at": "2026-12-21T10:15:55.403625+00:00"
+        }
       }
     },
     {
@@ -561,7 +575,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.258760+00:00",
+        "checked_at": "2026-12-21T10:15:55.403733+00:00",
         "status": "unlisted"
       }
     },
@@ -580,7 +594,7 @@
       "license": "cc-by-nc-4.0",
       "reason": "Licens kræver manuel vurdering af finjusteringsrettigheder",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.258779+00:00",
+        "checked_at": "2026-12-21T10:15:55.403750+00:00",
         "status": "unlisted"
       }
     },
@@ -603,7 +617,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.258796+00:00",
+        "checked_at": "2026-12-21T10:15:55.403766+00:00",
         "status": "unlisted"
       }
     },
@@ -622,7 +636,7 @@
       "license": "other",
       "reason": "Licens kræver manuel vurdering af finjusteringsrettigheder",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.258813+00:00",
+        "checked_at": "2026-12-21T10:15:55.403780+00:00",
         "status": "unlisted"
       }
     },
@@ -645,7 +659,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:12:57.258830+00:00",
+        "checked_at": "2026-12-21T10:15:55.403794+00:00",
         "status": "unlisted"
       }
     },
