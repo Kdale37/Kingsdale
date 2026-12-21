@@ -34,7 +34,13 @@ if (typeof document !== 'undefined') {
     $('rankings').replaceChildren();
     rows.forEach(row => { const tr = element('tr'), name = element('td'); name.append(element('strong', row.model.name || row.model.id)); if (row.count < 3) name.append(element('span','Foreløbigt','badge')); if (row.uniqueStories < row.count) name.append(element('span',`${row.uniqueStories} unik tekst · ${row.count} prøver · gentagne tekster`,'badge')); tr.append(name); [row.language,row.narrative,row.period].forEach(value => tr.append(element('td',format(value)))); tr.append(element('td',String(row.count)),element('td',format(row.deviation))); $('rankings').append(tr); });
     $('ranking-table').hidden = rows.length === 0; $('ranking-empty').hidden = rows.length > 0;
-    set('ranking-empty', ranked.length ? 'Ingen målte modeller matcher dine filtre.' : 'Ingen placeringer endnu. De første verificerede målinger vil blive vist her.');
+    set('ranking-empty', ranked.length ? size === 'expanded' ? 'Ingen GPT-5 mini-bedømmelser endnu. Se de særskilte vurderinger i tabellen ovenfor.' : 'Ingen målte modeller matcher dine filtre.' : 'Ingen placeringer endnu. De første verificerede målinger vil blive vist her.');
+  }
+  function reviewFor(run) {
+    const item = catalog.prose_reviews?.[run.id];
+    if (!item || run.finish_reason !== 'stop' || item.words !== run.word_count ||
+        !run.story?.startsWith(item.opening)) return null;
+    return item;
   }
   function renderStory() {
     const run = readable.find(item => item.id === $('run-select').value);
@@ -43,6 +49,15 @@ if (typeof document !== 'undefined') {
     const model = catalog.models.find(item => item.id === run.model_id);
     set('story-title',model?.name || run.model_id); set('story-meta',`PRØVE ${run.repeat ?? 'Ikke verificeret'} · ${format(run.word_count)} ORD`); set('story-text',run.story);
     $('scores').replaceChildren();
+    const review = reviewFor(run);
+    if (review && !Bench.validRun(run)) {
+      const titles = ['Grammatik','Naturligt dansk','Fortælling','Tidsmiljø'];
+      review.scores.forEach((v,i) => $('scores').append(element('dt',titles[i]),element('dd',v+' / 5')));
+      set('explanation','ChatGPT · særskilt vurdering. '+review.note);
+      $('examples').replaceChildren();
+      set('word-status',run.word_count_pass ? 'Inden for 180–220 ord.' : 'Uden for 180–220 ord.');
+      return;
+    }
     if (!Bench.validRun(run)) { set('explanation','Denne fortælling har ingen gyldig dommervurdering og tæller ikke i ranglisten.'); $('examples').replaceChildren(); set('word-status',`Ordantal: ${format(run.word_count)} · vurdering afventer eller fejlede.`); return; }
     [['Sprogscore',Bench.language(run)],['Grammatik',run.evaluation.grammar],['Naturligt dansk',run.evaluation.naturalness],['Fortælling',run.evaluation.narrative],['Tidsmiljø',run.evaluation.period]].forEach(([name,value]) => $('scores').append(element('dt',name),element('dd',`${format(value)} / 5`)));
     set('explanation',typeof run.evaluation.explanation === 'string' ? run.evaluation.explanation : 'Ingen offentlig begrundelse.'); $('examples').replaceChildren();
@@ -60,7 +75,16 @@ if (typeof document !== 'undefined') {
     set('budget-note',`Reservationer til ikke afklaret forbrug: ${reserved !== null && rate !== null ? format(reserved * rate) + ' kr. (estimat)' : 'Ikke verificeret'}. ${rate !== null ? 'Omregning: ' + format(rate) + ' DKK/USD, planlægningskurs; ikke live valutakurs.' : 'Omregningskurs ikke verificeret.'} ${budget.accounting_status === 'not_started' ? 'Målingen er ikke startet.' : reserved > 0 ? 'Endeligt forbrug er endnu ikke afklaret; reservationer er adskilt fra registreret forbrug.' : 'Kun registreret forbrug er vist.'} ${quoted ? 'Forbruget er et beregnet øvre skøn ud fra rapporterede tokens og kontrollerede offentliggjorte tokenpriser. Cache-rabatter er ikke medregnet; beløbet er ikke verificeret mod en faktura.' : 'Omkostningsgrundlag: ikke verificeret mod en faktura her.'}`);
     [...new Set(catalog.models.map(model => model.family).filter(value => typeof value === 'string' && value))].sort().forEach(value => { const option = element('option',value); option.value = value; $('family').append(option); });
     const big = catalog.models.filter(m => m.cohort === '10-70B');
-    const scores = new Map(ranked.map(row => [row.model.id,row]));
+    const scores = new Map();
+    for (const m of big) {
+      const samples = readable.filter(run => run.model_id === m.id && reviewFor(run));
+      if (!samples.length) continue;
+      const total = samples.reduce((sum,run) => {
+        const [grammar,natural] = reviewFor(run).scores;
+        return sum + grammar + natural;
+      },0);
+      scores.set(m.id,{samples,count:samples.length,language:total/(2*samples.length)});
+    }
     const tested = big.filter(m => scores.has(m.id));
     set('progress-big', tested.length + ' af ' + big.length + ' modeller har fået karakter. ' +
       tested.filter(m => scores.get(m.id).count === 3).length + ' har alle tre bedømmelser.');
@@ -71,13 +95,26 @@ if (typeof document !== 'undefined') {
       link(name,m.name,m.source_url);
       const attempts = results.runs.filter(r => r.model_id === m.id);
       let status = labels[m.availability] || 'Afventer kontrol';
-      if (m.eligibility === 'excluded') status = 'Udeladt';
-      else if (m.eligibility === 'candidate') status = 'Afventer kontrol';
+      if (attempts.length===3 && attempts.every(r => r.error==='API returnerede tom fortælling/vurdering')) status = 'Tre tomme svar';
+      else if (m.eligibility === 'excluded') status = 'Udeladt';
+      else if (m.eligibility === 'candidate') status = m.reason?.includes('Licens') ? 'Licens skal afklares' : 'Afventer kontrol';
       else if (score) status = score.count === 3 ? 'Færdig' : 'Foreløbig';
       else if (attempts.length) status = attempts.some(r => r.story) ? 'Mangler bedømmelse' : 'Ingen færdig tekst';
       else if (m.availability === 'available') status = 'Klar til test';
-      row.append(name,element('td',m.nominal_parameters_b+'B'),element('td',(score?.count || 0)+'/3'),
-        element('td',score ? format(score.language) : '—'),element('td',status));
+      else if (m.availability === 'unavailable') status = 'Ingen egnet API-adgang';
+      else if (m.availability === 'unpriced') status = 'Pris ubekræftet';
+      const links = element('td');
+      if (!score) links.textContent = '—';
+      for (const sample of score?.samples || []) {
+        const a = element('a',String(sample.repeat),'sample-link');
+        a.href = '#reader';
+        a.title = m.name+' · prøve '+sample.repeat;
+        a.addEventListener('click',() => { $('run-select').value=sample.id; renderStory(); });
+        links.append(a);
+      }
+      row.append(name,element('td',m.nominal_parameters_b+'B'),links,
+        element('td',score ? format(score.language) : '—'),
+        element('td',score ? score.samples.filter(x => x.word_count_pass).length+'/3' : '—'),element('td',status));
       $('big-models').append(row);
     });
     renderRanking(); $('run-select').replaceChildren(); $('run-select').disabled = !readable.length;

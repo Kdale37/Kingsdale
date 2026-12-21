@@ -18,10 +18,10 @@ class Element {
  replaceChildren(...children){this.childNodes=[];this.value='';this.append(...children);}
  addEventListener(event,fn){this.listeners[event]=fn;}
 }
-async function render(data, failures=[], catalogModels=models) {
+async function render(data, failures=[], catalogModels=models, reviews={}) {
  const html=fs.readFileSync(require.resolve('../index.html'),'utf8'); const nodes={}; for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes[id]=new Element(id==='run-select'||['family','size','sort'].includes(id)?'select':'div'); nodes.sort.value='language'; nodes.family.childNodes.push(new Element('option')); nodes.size.childNodes.push(new Element('option'));
  const document={getElementById:id=>nodes[id],createElement:tag=>new Element(tag)};
- const paths=[]; const context={document,console,URL,fetch:async path=>{paths.push(path);return {ok:!failures.includes(path),json:async()=>path.includes('catalog')?{schema_version:1,models:catalogModels,excluded:[],sources:[],max_parameters_b:10,max_nominal_parameters_b:9}:data};}};
+ const paths=[]; const context={document,console,URL,fetch:async path=>{paths.push(path);return {ok:!failures.includes(path),json:async()=>path.includes('catalog')?{schema_version:1,models:catalogModels,prose_reviews:reviews,excluded:[],sources:[],max_parameters_b:10,max_nominal_parameters_b:9}:data};}};
  vm.runInNewContext(fs.readFileSync(require.resolve('../app.js'),'utf8'),context); await new Promise(resolve=>setImmediate(resolve)); return {nodes,paths};
 }
 test('empty data renders honest state and relative project-path fetches',async()=>{const {nodes,paths}=await render({schema_version:1,runs:[]});assert.deepEqual(paths,['data/catalog.json','data/results.json']);assert.equal(nodes['model-count'].textContent,'0');assert.match(nodes['ranking-empty'].textContent,/Ingen placeringer/);assert.equal(nodes['story-panel'].hidden,true);assert.equal(nodes['catalog-list'].childNodes.length,3);});
@@ -40,8 +40,20 @@ test('10–70B table shows candidates without inventing scores and filters old r
  const {nodes}=await render({schema_version:1,runs},[],[...group,models[0]]);
  assert.equal(nodes['big-models'].childNodes.length,2);
  assert.equal(nodes['big-models'].childNodes[1].childNodes[3].textContent,'—');
- assert.match(nodes['progress-big'].textContent,/1 af 2/);
+ assert.match(nodes['progress-big'].textContent,/0 af 2/);
  nodes.size.value='expanded';nodes.size.listeners.change();
  assert.equal(nodes.rankings.childNodes.length,1);
  assert.equal(nodes.rankings.childNodes[0].childNodes[0].childNodes[0].textContent,'Beta');
+});
+test('separate ChatGPT reviews never affect GPT-5 mini scores',async()=>{
+ const group = [{...models[1],cohort:'10-70B',nominal_parameters_b:70,parameters_b:70.6}];
+ const run={...runs[2],finish_reason:'stop',status:'generated',evaluation:null};
+ const review={words:200,opening:'<img',scores:[4,5,4,3],note:'Eksempel'};
+ const {nodes}=await render({schema_version:1,runs:[run]},[],group,{'3':review});
+ assert.equal(nodes.rankings.childNodes.length,0);
+ assert.match(nodes['progress-big'].textContent,/1 af 1/);
+ assert.equal(nodes['big-models'].childNodes[0].childNodes[3].textContent,'4,5');
+ assert.match(nodes.explanation.textContent,/Eksempel/);
+ const stale=await render({schema_version:1,runs:[run]},[],group,{'3':{...review,words:211}});
+ assert.match(stale.nodes['progress-big'].textContent,/0 af 1/);
 });

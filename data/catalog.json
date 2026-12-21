@@ -544,7 +544,7 @@
       "verified_at": "2026-12-21T09:51:06.230688+00:00",
       "hf_revision": "683d002dd99d8f95104d31e70391a39348857f4e",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 7.0,
+      "nominal_parameters_b": 7,
       "supported_parameters": [
         "frequency_penalty",
         "logit_bias",
@@ -785,7 +785,7 @@
         "top_k",
         "top_p"
       ],
-      "nominal_parameters_b": 4.0,
+      "nominal_parameters_b": 4,
       "route": {
         "service": "huggingface",
         "api_url": "https://router.huggingface.co/v1/chat/completions",
@@ -905,7 +905,7 @@
         "top_logprobs",
         "top_p"
       ],
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "live_providers": [],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
@@ -1010,7 +1010,7 @@
         "top_logprobs",
         "top_p"
       ],
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "live_providers": [
         "deepinfra",
         "featherless-ai",
@@ -1058,7 +1058,7 @@
         "top_k",
         "top_p"
       ],
-      "nominal_parameters_b": 1.0,
+      "nominal_parameters_b": 1,
       "live_providers": [
         "featherless-ai"
       ],
@@ -1095,7 +1095,7 @@
         "top_logprobs",
         "top_p"
       ],
-      "nominal_parameters_b": 3.0,
+      "nominal_parameters_b": 3,
       "live_providers": [],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
@@ -1157,7 +1157,7 @@
         "tools",
         "top_p"
       ],
-      "nominal_parameters_b": 3.0,
+      "nominal_parameters_b": 3,
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
     },
     {
@@ -1188,7 +1188,7 @@
         "tools",
         "top_p"
       ],
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
     },
     {
@@ -1519,7 +1519,7 @@
       "verified_at": "2026-12-21T09:51:09.518025+00:00",
       "hf_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 7.0,
+      "nominal_parameters_b": 7,
       "live_providers": [
         "featherless-ai"
       ],
@@ -1540,7 +1540,7 @@
       "verified_at": "2026-12-21T09:51:09.582547+00:00",
       "hf_revision": "b968826d9c46dd6066d109eabc6255188de91218",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "live_providers": [
         "featherless-ai"
       ],
@@ -1561,7 +1561,7 @@
       "verified_at": "2026-12-21T09:51:09.652229+00:00",
       "hf_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "supported_parameters": [
         "frequency_penalty",
         "logit_bias",
@@ -1598,7 +1598,7 @@
       "verified_at": "2026-12-21T09:51:09.739585+00:00",
       "hf_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "live_providers": [
         "featherless-ai"
       ],
@@ -1640,7 +1640,7 @@
         "top_logprobs",
         "top_p"
       ],
-      "nominal_parameters_b": 9.0,
+      "nominal_parameters_b": 9,
       "live_providers": [
         "deepinfra"
       ],
@@ -1692,7 +1692,7 @@
         "top_logprobs",
         "top_p"
       ],
-      "nominal_parameters_b": 8.0,
+      "nominal_parameters_b": 8,
       "live_providers": [],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
@@ -1810,7 +1810,7 @@
       "verified_at": "2026-12-21T09:51:10.483629+00:00",
       "hf_revision": "125aa8a93ef1467be31637a92d434fe3fb78e15f",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "nominal_parameters_b": 7.0,
+      "nominal_parameters_b": 7,
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
     },
     {
@@ -1902,7 +1902,7 @@
       "hf_id": "zai-org/AutoGLM-Phone-9B-Multilingual",
       "name": "AutoGLM-Phone-9B-Multilingual",
       "family": "zai-org",
-      "parameters_b": 9.0,
+      "parameters_b": 9,
       "eligibility": "candidate",
       "license_status": "unverified",
       "availability": "unavailable",
@@ -2783,5 +2783,271 @@
   ],
   "hosted_catalog_count": 469,
   "max_nominal_parameters_b": 70,
-  "service": "huggingface"
+  "service": "huggingface",
+  "prose_reviews": {
+    "63b865463c1662cd": {
+      "words": 143,
+      "opening": "Jeg sad på cyklen og kørte gennem den va",
+      "scores": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "note": "Det hedder »min Walkman« og »hørte«. »En både coladåse« bryder rytmen."
+    },
+    "87b2fc2efe1707ec": {
+      "words": 186,
+      "opening": "Neonfarverne skreg fra vinduerne i toile",
+      "scores": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "note": "Busturen har en fin spænding. »Vinduerne i toilettasken« er uklart, og »Thomas ville være« mangler »der«."
+    },
+    "2a65e8ac39735ac6": {
+      "words": 372,
+      "opening": "Jeg mindes en sommerdag i 1985, hvor sol",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "Ord som »løbegårdsplænen« og »bølgeremoni« gør scenen svær at forstå. Flere sætningsled står forkert."
+    },
+    "ec66e0e72d784cd9": {
+      "words": 194,
+      "opening": "Jeg husker tydeligt duften af cigarettrø",
+      "scores": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "note": "Læbestiften på cigaretten gør Daniel levende. »Hjertelyden hamrende« virker oversat."
+    },
+    "163dadf14d0baa81": {
+      "words": 188,
+      "opening": "Jeg sad på en hvid stol på stranden, hæn",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "»Jeg lige havde« har forkert ordstilling. »Hvide tyggepoppe« savner mening, og en Walkman afspiller ikke disketter."
+    },
+    "f691d22c5808469d": {
+      "words": 193,
+      "opening": "Den våde efterårsluft lugtede af brændte",
+      "scores": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "note": "Puch Maxi som en vred hveps fungerer godt. Det hedder »mine jeans« og her »sin knallert«."
+    },
+    "083a15053ac7e3a9": {
+      "words": 178,
+      "opening": "Neonfarverne skreg fra min vindueskant. ",
+      "scores": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "note": "Jalousien driver scenen frem. »Sin nye kassettebånd« skal være »sit«, og »i samtale med« lyder formelt mellem venner."
+    },
+    "e086e75324bd4d76": {
+      "words": 181,
+      "opening": "Jeg står i min mors gang og kæmper med m",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "note": "Sikker nutid, men »jeg glider hovedtelefonerne« virker oversat. Kommentaren om mobiltelefoner bryder perspektivet."
+    },
+    "cd47a7519a0e26a0": {
+      "words": 209,
+      "opening": "Jeg stod med skuldrene hævede, slikpapir",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "»Håndefter« og »jælleg« er uforståelige. Flere sætninger mangler sammenhæng."
+    },
+    "46ff45e28807bad0": {
+      "words": 178,
+      "opening": "Det var en lun sommeraften i ’86. Asfalt",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "note": "Åbningen fungerer sanseligt. »Musikken fra biografen blæste ud« og »vi svingede armene« virker oversat."
+    },
+    "104782f2206f248f": {
+      "words": 191,
+      "opening": "Det var en lørdag eftermiddag i juni, og",
+      "scores": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "note": "»Den gamle bageri« har forkert køn. Flere udtryk er meningsløse, og en Walkman spiller ikke LP’er."
+    },
+    "c85e8c598f7513a4": {
+      "words": 181,
+      "opening": "Jeg husker tydeligt den aften, jeg var t",
+      "scores": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "note": "Kvitteringen med telefonnummeret er en fin detalje. »Overskærmstrøje« er uklart, og »oven på verden« virker oversat."
+    },
+    "53cfe909e4f313f7": {
+      "words": 144,
+      "opening": "Jeg sad på mit værelse og lyttede til mi",
+      "scores": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "note": "Letlæst med lidt gentagelse i »lo og grinte«. »Papirsklip« som ny udgivelse og Top Gun på video passer dårligt sammen."
+    },
+    "0bdc5070dbb0a89e": {
+      "words": 178,
+      "opening": "Jeg trak i mine slidte denimjakke og str",
+      "scores": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "note": "»Mine slidte denimjakke« og »mit kassettebåndspiller« har fejl. Delingen af hovedtelefonerne skaber nærhed."
+    },
+    "920e7988527f71bd": {
+      "words": 172,
+      "opening": "Duften af varmt asfalt og nyslået græs h",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "note": "»Varm asfalt« er korrekt. Formuleringen »smage den søde, kunstige smag af en købt sodavand« er tung."
+    },
+    "2c3f685201774e51": {
+      "words": 192,
+      "opening": "Det var 1985, og jeg stod i korridoren t",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "»Hendes øjenbryn forstørrelses« mangler et fungerende verballed. »Kogetabellen« og »kvindetime« forstyrrer forståelsen."
+    },
+    "964f999210b416cd": {
+      "words": 189,
+      "opening": "Det var en sommeraften i 1985, og jeg sa",
+      "scores": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "note": "»Den bageri« og »en VHS-bånd« har forkert køn. »Tøjeksept« er uforståeligt."
+    },
+    "9288607578c08a56": {
+      "words": 175,
+      "opening": "Duften af brændt gummi og billig sprayla",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "note": "»Diskutede« skal være »diskuterede«. »Rullepølse af en cykel« er en sær metafor i en ellers rolig scene."
+    },
+    "225501a913af2bea": {
+      "words": 390,
+      "opening": "Det var en typisk eftermiddag i maj 1987",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "»Fireten«, »kogt poteter« og »discogaffel« viser en blanding af sprog og opdigtede ord."
+    },
+    "f9980c485de8bb4a": {
+      "words": 252,
+      "opening": "Jeg trak min røde polyesterkjole over ho",
+      "scores": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "note": "»Mit pelsjakke« har forkert køn. Skiftet fra kjole til bukser og rygsækken på hovedet savner forklaring."
+    },
+    "07738698b829d473": {
+      "words": 176,
+      "opening": "Jeg står i min mors gang og kæmper med m",
+      "scores": [
+        4,
+        3,
+        2,
+        3
+      ],
+      "note": "Flydende åbning, men fortælleren hører telefonen i køkkenet fra kiosken og taster et nummer for at besvare opkaldet."
+    },
+    "32b7e0e04aefa3a7": {
+      "words": 181,
+      "opening": "Duften af varmt asfalt og billig deodora",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "note": "Det hedder »varm asfalt«. »Han løftede det ene øre« giver et skævt billede af hovedtelefonerne."
+    },
+    "83a2e3f911be33b7": {
+      "words": 406,
+      "opening": "Jeg mindes stadig den varme sommerdag i ",
+      "scores": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "note": "»Hade«, »hovedingången« og »spurte« blander sprog. »Et bollergrød« virker meningsløst."
+    },
+    "ebf232864685d82a": {
+      "words": 185,
+      "opening": "Duften af Marlboro Light og billig parfu",
+      "scores": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "note": "Mette, der puffer fortælleren i siden, gør scenen troværdig. »Ham den med den vildt frisserede manke« er klodset."
+    }
+  }
 }

@@ -70,3 +70,7 @@ Hvis Python Playwright og Chromium er tilgængelige: `python3 tests/browser_chec
 Den tidligere OpenRouter-backend bevares til eksplicit brug med `--backend openrouter`; standarden `huggingface` kræver kun HF- og OpenAI-nøglerne. Hvis en forudsætning er rettet, kan `--retry-failed` bruges eksplicit efter kontrol af faktiske omkostninger. Den bevarer tidligere forsøg og hele forbrugsregnskabet. Feltet `models` i workflowet kan afgrænse en pilot; tomt felt kører alle prisverificerede modeller.
 
 Workflowets `generation_only` (CLI `--generation-only`) kan kontrollere HF-generering og gemme tekster, mens dommernøglen rettes. Det kræver kun HF-tokenen og bruger samme budget. Teksterne vises som afventende uden karakterer; en normal efterfølgende kørsel genbruger dem og betaler kun for dommervurderingen.
+
+## Særskilt vurdering af 10–70B · 21. december 2026
+
+24 færdige tekster fra otte modeller har fået en separat ChatGPT-vurdering, efter at den sædvanlige dommer afviste API-adgangen. Én tekst var kendt på forhånd. Rækkefølgen blev blandet, og modelnavnene blev fjernet ved læsningen. De fire tal i `catalog.prose_reviews` følger rækkefølgen grammatik, naturlighed, fortælling og tidsmiljø. Hver vurdering identificeres af prøve-id, ordtal og tekstens åbning. Den indgår ikke i hovedranglisten. De tre tomme svar fra Qwen3.5 27B har ingen karakter. Alle oprindelige data og reservationer ligger fortsat i results.json.
