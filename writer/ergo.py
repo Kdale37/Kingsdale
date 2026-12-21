@@ -20,7 +20,7 @@ def payload():
     assert 5000 <= len(examples.split()) <= 10000
     return dict(model=MODEL, messages=[dict(role='user', content=TASK % examples)],
                 provider=dict(only=['Chutes','Amazon Bedrock'],max_price=dict(prompt=1.2,completion=3.5)),
-                max_tokens=4096,temperature=0.8,stream=False)
+                max_tokens=8192,temperature=0.8,stream=False)
 
 def main():
     request = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',
@@ -33,7 +33,8 @@ def main():
         raise SystemExit('OpenRouter HTTP '+str(e.code)) from None
     item=data['choices'][0]
     body=item['message']['content']
-    if not data['model'].startswith(MODEL) or not body or item['finish_reason']!='stop':
+    print(json.dumps([data.get('model'), data.get('provider'), item.get('finish_reason'), len(body or ''), data.get('usage',{}).get('cost')]))
+    if 'ergo' not in data['model'].lower() or not body or item['finish_reason']!='stop':
         raise SystemExit('Incomplete answer or unexpected model')
     meta={'model':data['model'],'provider':data.get('provider'),'words':len(body.split())}
     meta.update({k:data.get('usage',{}).get(k) for k in ('prompt_tokens','completion_tokens','cost')})
