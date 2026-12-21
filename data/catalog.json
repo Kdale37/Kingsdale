@@ -24,7 +24,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.341212+00:00",
+        "checked_at": "2026-12-21T10:18:08.461614+00:00",
         "status": "unlisted"
       }
     },
@@ -239,7 +239,7 @@
       ],
       "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.341279+00:00",
+        "checked_at": "2026-12-21T10:18:08.461675+00:00",
         "status": "available",
         "slug": "openai/gpt-oss-20b",
         "route": {
@@ -251,7 +251,7 @@
           ],
           "prompt": "1.7E-7",
           "completion": "3.6E-7",
-          "checked_at": "2026-12-21T10:15:55.361961+00:00"
+          "checked_at": "2026-12-21T10:18:08.498690+00:00"
         }
       }
     },
@@ -575,7 +575,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.403733+00:00",
+        "checked_at": "2026-12-21T10:18:08.498820+00:00",
         "status": "unlisted"
       }
     },
@@ -594,7 +594,7 @@
       "license": "cc-by-nc-4.0",
       "reason": "Licens kræver manuel vurdering af finjusteringsrettigheder",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.403750+00:00",
+        "checked_at": "2026-12-21T10:18:08.498837+00:00",
         "status": "unlisted"
       }
     },
@@ -617,7 +617,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.403766+00:00",
+        "checked_at": "2026-12-21T10:18:08.498852+00:00",
         "status": "unlisted"
       }
     },
@@ -636,7 +636,7 @@
       "license": "other",
       "reason": "Licens kræver manuel vurdering af finjusteringsrettigheder",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.403780+00:00",
+        "checked_at": "2026-12-21T10:18:08.498866+00:00",
         "status": "unlisted"
       }
     },
@@ -659,7 +659,7 @@
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere",
       "router_check": {
-        "checked_at": "2026-12-21T10:15:55.403794+00:00",
+        "checked_at": "2026-12-21T10:18:08.498878+00:00",
         "status": "unlisted"
       }
     },

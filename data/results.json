@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "status": "partial",
-  "generated_at": "2026-12-21T10:17:03.500833+00:00",
+  "status": "awaiting_judge",
+  "generated_at": "2026-12-21T10:18:13.402236+00:00",
   "judge_model": "gpt-5-mini",
   "prompt": "Skriv en fortælling på dansk på 180–220 ord om, hvordan det var at være ung i Danmark i 1980’erne. Fortæl i jeg-form gennem en konkret scene med sanselige detaljer og et lille handlingsforløb. Gør sproget naturligt og miljøet troværdigt for perioden. Skriv kun selve fortællingen, uden titel, forklaringer eller ordtal.",
   "repetitions": 3,
   "budget": {
     "limit_dkk": 100.0,
     "usd_dkk_rate": 8.0,
-    "spent_usd": "0.134459567500000000048621",
+    "spent_usd": "0.134514027500000000048621",
     "reserved_usd": "0.017689680000000000000000",
     "accounting_status": "includes_reservations",
     "cost_basis": "quoted_token_upper_bound"
@@ -12044,9 +12044,9 @@
       "id": "6d5a92e6c5afbb36",
       "model_id": "hf:openai/gpt-oss-20b",
       "repeat": 3,
-      "status": "generation_failed",
-      "story": null,
-      "word_count": null,
+      "status": "generated",
+      "story": "Det var en sen efterårsfred, når jeg pratede ind i vinduet fra vores lyskryds på Århus. Turen glemte var vinteren udenfor, men tordenene, der rykkede over Skanderborgs kyst, skænkede lyset af egne lyddelser fra den brændende halfeline i mynten. Jeg og mine venner lå i den lille dug-1 krambølle i sagen. Tørrent kød, der hurtiglugte af stegte fisk, dette og dem – en stame; babybjørnen. Men æltningen i ladten og de kusen i glassskåen, den _hverske_ i de stille appellerer. Jeg lå og hørte en lille paraply: “Hey. Sophie, la' mig mærke need to orkan.\" På musk-er. Siden 5-årig syde headforst. Et talsendte sted. Hjelmcheck. Jeg klargjorte. Jeg asgroann prosjekging og klapped tak på veglker. Nonchalans, andlig hvåns. Jeg husker og en eksplorativ familie: tak og energene var den stabile ved at gå plement i retail skrue. Jeg gik for: rustoleum. Midt i den vider. Jeg holdt dyrehold artige væggene, og smuttet miljø, glane emballage. Afsedes af en gammel købte-from skjæret var sandhed og ny 80’erens fastgevende greb. Det var trukk. Det af historie.",
+      "word_count": 173,
       "evaluation": null,
       "generation_settings": {
         "model": "openai/gpt-oss-20b",
@@ -12064,9 +12064,12 @@
             "prompt": 0.17,
             "completion": 0.36
           }
+        },
+        "reasoning": {
+          "effort": "low"
         }
       },
-      "error": "API returnerede tom fortælling/vurdering",
+      "error": null,
       "attempt_history": [
         {
           "id": "6d5a92e6c5afbb36",
@@ -12099,8 +12102,47 @@
             }
           },
           "error": "HTTP 400 fra openrouter.ai"
+        },
+        {
+          "id": "6d5a92e6c5afbb36",
+          "model_id": "hf:openai/gpt-oss-20b",
+          "repeat": 3,
+          "status": "generation_failed",
+          "story": null,
+          "word_count": null,
+          "evaluation": null,
+          "generation_settings": {
+            "model": "openai/gpt-oss-20b",
+            "max_tokens": 4096,
+            "provider": {
+              "only": [
+                "Amazon Bedrock",
+                "DeepInfra",
+                "Groq",
+                "Parasail"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0.17,
+                "completion": 0.36
+              }
+            }
+          },
+          "error": "API returnerede tom fortælling/vurdering"
         }
-      ]
+      ],
+      "finish_reason": "stop",
+      "generation": {
+        "id": "gen-1797848288-rgsj8XzZnTQgPxSFj0Yw",
+        "model": "openai/gpt-oss-20b",
+        "provider": "DeepInfra",
+        "tokens": 504,
+        "cost_usd": 5.446e-05,
+        "reserved_usd": "0",
+        "timestamp": "2026-12-21T10:18:13.374490+00:00"
+      },
+      "word_count_pass": false
     },
     {
       "id": "a02b82889008e2a9",
@@ -12672,9 +12714,7 @@
   "catalog_checked_at": "2026-12-21T09:51:11.274418+00:00",
   "backend": "huggingface_openai",
   "planned_model_ids": [
-    "hf:openai/gpt-oss-20b",
-    "hf:Qwen/Qwen3-30B-A3B-Instruct-2507",
-    "hf:nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+    "hf:openai/gpt-oss-20b"
   ],
-  "planned_runs": 9
+  "planned_runs": 3
 }
