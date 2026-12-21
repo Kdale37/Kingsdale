@@ -446,7 +446,13 @@ def run(args, api=request_json):
         generation_only = getattr(args, 'generation_only', False)
         models = [m for m in catalog['models'] if m.get('availability') == 'available' and m.get('eligibility') == 'eligible'
                   and (not use_hf or m.get('route', {}).get('service') == 'huggingface')]
-        if args.models == '10-70B':
+        router_prose = not use_hf and generation_only and args.models == 'missing-10-70B'
+        if router_prose:
+            import router_prose as router
+            models = router.select(catalog, results, api)
+            if not args.dry_run:
+                write_json(catalog_path, catalog)
+        elif args.models == '10-70B':
             models = [m for m in models if m.get('cohort') == '10-70B']
         elif args.models:
             wanted = set(args.models.split(','))
@@ -472,8 +478,11 @@ def run(args, api=request_json):
             judge_key = key
             if not key:
                 raise SetupError('OPENROUTER_API_KEY mangler; indtast den sikkert i miljøindstillinger/GitHub Actions secrets')
-            current = api(API + '/models').get('data', [])
-            judge, judge_route = pick_judge(current, api, args.judge)
+            if router_prose:
+                judge, judge_route = {'id': results['judge_model']}, results['judge_route']
+            else:
+                current = api(API + '/models').get('data', [])
+                judge, judge_route = pick_judge(current, api, args.judge)
         if results.get('judge_model') and results['judge_model'] != judge['id'] and results['runs']:
             raise SetupError('Skift af dommer kræver et separat resultatsæt')
         results['judge_model'] = judge['id']
@@ -486,7 +495,7 @@ def run(args, api=request_json):
             results['backend'] = 'huggingface_openai'
             results['budget']['cost_basis'] = 'quoted_token_upper_bound'
         # Verify fresh prices and providers even when the catalogue snapshot is old.
-        model_routes = {model['id']: model['route'] if use_hf else routes(model['id'], api) for model in models}
+        model_routes = {model['id']: model['route'] if use_hf or router_prose else routes(model['id'], api) for model in models}
         lookup = {(r['model_id'], r['repeat']): r for r in results['runs']}
         jobs = [(m, n) for n in range(1, args.repetitions + 1) for m in models]
         results['planned_model_ids'] = [model['id'] for model in models]
@@ -523,7 +532,8 @@ def run(args, api=request_json):
                     if use_hf:
                         payload = hf_openai.generation_payload(model, messages, model_routes[model['id']])
                     else:
-                        payload = make_payload(model['id'], messages, model_routes[model['id']], 1536,
+                        payload = make_payload(model.get('router_id',model['id']), messages, model_routes[model['id']],
+                                               4096 if router_prose else 1536,
                                                model.get('supported_parameters', []))
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'
