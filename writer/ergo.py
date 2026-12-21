@@ -20,7 +20,7 @@ def payload():
     assert 5000 <= len(examples.split()) <= 10000
     return dict(model=MODEL, messages=[dict(role='user', content=TASK % examples)],
                 provider=dict(only=['Chutes'],max_price=dict(prompt=1.2,completion=3.5)),
-                max_tokens=2400,temperature=0.8,stream=False)
+                max_tokens=4096,reasoning=dict(effort='low'),temperature=0.8,stream=False)
 
 def main():
     request = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',
