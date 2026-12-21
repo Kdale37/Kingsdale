@@ -30,7 +30,12 @@ def select(catalog, results, api):
         if m.get('cohort') != '10-70B' or hf not in SLUGS:
             continue
         rows = [r for r in results['runs'] if r['model_id'] == m['id']]
-        if any(r.get('story') or r['status'] != 'generation_failed' for r in rows):
+        pending = [r for r in rows if not r.get('story')]
+        if len(rows) == 3 and not pending:
+            continue
+        if any(r['status'] != 'generation_failed' for r in pending):
+            continue
+        if any(r.get('story') and r['status'] != 'generated' for r in rows):
             continue
         if not 10 <= (m.get('parameters_b') or 0) <= 71:
             continue

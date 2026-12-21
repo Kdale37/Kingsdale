@@ -504,7 +504,7 @@ def run(args, api=request_json):
         halted = False
         for model, repeat in jobs:
             row = lookup.get((model['id'], repeat))
-            if row and row['status'] == 'complete':
+            if row and (row['status'] == 'complete' or (generation_only and row.get('story') and row.get('finish_reason') == 'stop')):
                 continue
             if row and row['status'] in ('generating', 'judging'):
                 raise SetupError('Afbrudt API-kald har ukendt udfald; kontrollér reservationen før manuel genoptagelse')
@@ -537,7 +537,10 @@ def run(args, api=request_json):
                                                model.get('supported_parameters', []))
                     if router_prose and payload['model'] == 'openai/gpt-oss-20b':
                         # This model needs reasoning. Use default effort and omit optional controls.
-                        payload.pop('reasoning', None)
+                        if row.get('attempt_history') and any('tom fortælling' in str(a.get('error')) for a in row['attempt_history']):
+                            payload['reasoning'] = {'effort': 'low'}
+                        else:
+                            payload.pop('reasoning', None)
                         payload.pop('temperature', None)
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'

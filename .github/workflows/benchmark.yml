@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
   benchmark:
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event.before == '9e5531d8058b3b049ec08feb92afbbe8a54c0672' && github.run_attempt == 1))
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event.before == 'b39906de741f5b78a93d2d128940420c101bc805' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
