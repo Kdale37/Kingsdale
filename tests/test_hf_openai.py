@@ -19,6 +19,20 @@ def entry(identity='test/model-3B'):
 
 
 class ProviderTests(unittest.TestCase):
+    def test_expanded_size_and_licence_limits(self):
+        for size,total,licence,expected in [(70,70.6,'llama3.3',True),(70,71.1,'llama3.3',False),
+                (30,32,'apache-2.0',True),(14,14,'other',False),(12,9,'mit',False)]:
+            model = dict(hf_id='test/model', nominal_parameters_b=size)
+            info = {'safetensors':{'total':round(total*1e9)},'cardData':{'license':licence}}
+            with self.subTest(total=total):
+                if expected:
+                    b.verify_hf(model, lambda _: info, expanded=True)
+                    self.assertEqual(model['eligibility'],'eligible')
+                else:
+                    with self.assertRaises(b.SetupError):
+                        b.verify_hf(model, lambda _: info, expanded=True)
+
+
     def test_featherless_public_prices_validate_identity_units_and_extra_fees(self):
         detail = {'id': 'Qwen/Qwen3-4B', 'status': 'active',
                   'pricing': {'prompt': '0.0000004', 'completion': '0.0000008',

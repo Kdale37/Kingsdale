@@ -124,7 +124,10 @@ def refresh(path, api=b.request_json, snapshot=None):
             seen.add(canonical)
             model['hf_id'] = canonical
             model['source_url'] = 'https://huggingface.co/' + canonical
-            b.verify_hf(model, lambda url: info)
+            if model.get('cohort') == '10-70B':
+                b.verify_hf(model, lambda url: info, expanded=True)
+            else:
+                b.verify_hf(model, lambda url: info)
             live = {provider: detail for provider, detail in info.get('inferenceProviderMapping', {}).items()
                     if detail.get('status') == 'live' and detail.get('task') == 'conversational'
                     and provider in HF_PROVIDERS}
@@ -149,12 +152,14 @@ def refresh(path, api=b.request_json, snapshot=None):
         except b.SetupError as exc:
             model['reason'] = str(exc)
             # Never retain an old verification if the current check fails.
-            model['eligibility'] = 'excluded' if (model.get('parameters_b') or 0) > 10 else 'candidate'
+            outside = str(exc).startswith('Uden for 10–70B') or (
+                model.get('cohort') != '10-70B' and (model.get('parameters_b') or 0) > 10)
+            model['eligibility'] = 'excluded' if outside else 'candidate'
         retained.append(model)
     models = retained
     catalog.update(models=models, checked_at=b.now(), status='checked', service='huggingface',
-                   max_parameters_b=10, max_nominal_parameters_b=9,
-                   scope='Hugging Face: officielle små modeller og aktuelle routermodeller. Aktiv adgang og verificerbar pris vises separat.')
+                   max_parameters_b=71, max_nominal_parameters_b=70,
+                   scope='Hugging Face: små modeller og udvalgte modeller på 10–70B. Aktiv adgang og verificerbar pris vises separat.')
     sources = catalog.setdefault('sources', [])
     if not any(source.get('url') == HF_MODELS for source in sources):
         sources.append({'name': 'Hugging Face router: aktive udbydere og priser', 'url': HF_MODELS})

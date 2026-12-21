@@ -33,3 +33,15 @@ test('decimal accounting and unjudged stories stay readable but unranked',async(
 test('active unpriced routes and quoted token accounting are explicit',async()=>{const {nodes}=await render({schema_version:1,runs:[],budget:{spent_usd:'0.25',reserved_usd:'0',usd_dkk_rate:8,limit_dkk:100,cost_basis:'quoted_token_upper_bound'}},[],[{...models[0],availability:'unpriced',reason:'Tokenpris mangler i offentlig prisliste'}]);const card=nodes['catalog-list'].childNodes[0];const access=card.childNodes.find(node=>node.tag==='dl').childNodes.at(-1);assert.equal(access.textContent,'Aktiv API-rute · pris afventer verificering');assert.match(nodes['budget-note'].textContent,/rapporterede tokens/);assert.match(nodes['budget-note'].textContent,/Cache-rabatter/);assert.match(nodes['budget-note'].textContent,/ikke verificeret mod en faktura/);assert.equal(nodes['spent-label'].textContent,'Beregnet forbrug · estimeret DKK');assert.ok(card.childNodes.some(node=>node.textContent.includes('før tokenprisen er verificeret')));assert.ok(card.childNodes.some(node=>node.textContent==='Tokenpris mangler i offentlig prisliste'));});
 
 test('generation-only pilot stays readable and explicitly awaits judge without ranking',async()=>{const run={...runs[0],status:'generated',evaluation:undefined};const {nodes}=await render({schema_version:1,status:'awaiting_judge',runs:[run]});assert.equal(nodes.status.textContent,'Fortællinger klar · afventer dommervurdering');assert.equal(nodes['model-count'].textContent,'0');assert.equal(nodes['story-count'].textContent,'0');assert.equal(nodes['story-panel'].hidden,false);assert.equal(nodes['story-text'].textContent,run.story);assert.equal(nodes.scores.childNodes.length,0);assert.match(nodes['failure-list'].childNodes[0].textContent,/Afventer vurdering/);assert.doesNotMatch(nodes['failure-list'].childNodes[0].textContent,/Fejlet/);});
+
+test('10–70B table shows candidates without inventing scores and filters old results',async()=>{
+ const group = [{...models[1],cohort:'10-70B',nominal_parameters_b:70,parameters_b:70.6},
+                {...models[2],cohort:'10-70B',nominal_parameters_b:12}];
+ const {nodes}=await render({schema_version:1,runs},[],[...group,models[0]]);
+ assert.equal(nodes['big-models'].childNodes.length,2);
+ assert.equal(nodes['big-models'].childNodes[1].childNodes[3].textContent,'—');
+ assert.match(nodes['progress-big'].textContent,/1 af 2/);
+ nodes.size.value='expanded';nodes.size.listeners.change();
+ assert.equal(nodes.rankings.childNodes.length,1);
+ assert.equal(nodes.rankings.childNodes[0].childNodes[0].childNodes[0].textContent,'Beta');
+});

@@ -29,7 +29,7 @@ if (typeof document !== 'undefined') {
   function link(parent, name, href) { const safe = Bench.safeURL(href); if (!safe) return; const anchor = element('a', name); anchor.href = safe; anchor.rel = 'noopener noreferrer'; parent.append(anchor); }
   function renderRanking() {
     const query = $('search').value.trim().toLocaleLowerCase('da'), family = $('family').value, size = $('size').value, sort = $('sort').value;
-    const rows = ranked.filter(row => (!query || `${row.model.name} ${row.model.family}`.toLocaleLowerCase('da').includes(query)) && (!family || row.model.family === family) && (!size || Bench.finite(row.model.parameters_b) && (size === 'small' ? row.model.parameters_b <= 3 : row.model.parameters_b > 3 && row.model.parameters_b <= 10)));
+    const rows = ranked.filter(row => (!query || `${row.model.name} ${row.model.family}`.toLocaleLowerCase('da').includes(query)) && (!family || row.model.family === family) && (!size || Bench.finite(row.model.parameters_b) && (size === 'expanded' ? row.model.cohort === '10-70B' : size === 'small' ? row.model.parameters_b <= 3 : row.model.parameters_b > 3 && row.model.cohort !== '10-70B')));
     rows.sort((a,b) => sort === 'name' ? String(a.model.name).localeCompare(String(b.model.name), 'da') : b[sort] - a[sort] || String(a.model.name).localeCompare(String(b.model.name), 'da'));
     $('rankings').replaceChildren();
     rows.forEach(row => { const tr = element('tr'), name = element('td'); name.append(element('strong', row.model.name || row.model.id)); if (row.count < 3) name.append(element('span','Foreløbigt','badge')); if (row.uniqueStories < row.count) name.append(element('span',`${row.uniqueStories} unik tekst · ${row.count} prøver · gentagne tekster`,'badge')); tr.append(name); [row.language,row.narrative,row.period].forEach(value => tr.append(element('td',format(value)))); tr.append(element('td',String(row.count)),element('td',format(row.deviation))); $('rankings').append(tr); });
@@ -59,6 +59,27 @@ if (typeof document !== 'undefined') {
     set('spent-label',quoted ? 'Beregnet forbrug · estimeret DKK' : 'Registreret forbrug · estimeret DKK');
     set('budget-note',`Reservationer til ikke afklaret forbrug: ${reserved !== null && rate !== null ? format(reserved * rate) + ' kr. (estimat)' : 'Ikke verificeret'}. ${rate !== null ? 'Omregning: ' + format(rate) + ' DKK/USD, planlægningskurs; ikke live valutakurs.' : 'Omregningskurs ikke verificeret.'} ${budget.accounting_status === 'not_started' ? 'Målingen er ikke startet.' : reserved > 0 ? 'Endeligt forbrug er endnu ikke afklaret; reservationer er adskilt fra registreret forbrug.' : 'Kun registreret forbrug er vist.'} ${quoted ? 'Forbruget er et beregnet øvre skøn ud fra rapporterede tokens og kontrollerede offentliggjorte tokenpriser. Cache-rabatter er ikke medregnet; beløbet er ikke verificeret mod en faktura.' : 'Omkostningsgrundlag: ikke verificeret mod en faktura her.'}`);
     [...new Set(catalog.models.map(model => model.family).filter(value => typeof value === 'string' && value))].sort().forEach(value => { const option = element('option',value); option.value = value; $('family').append(option); });
+    const big = catalog.models.filter(m => m.cohort === '10-70B');
+    const scores = new Map(ranked.map(row => [row.model.id,row]));
+    const tested = big.filter(m => scores.has(m.id));
+    set('progress-big', tested.length + ' af ' + big.length + ' modeller har fået karakter. ' +
+      tested.filter(m => scores.get(m.id).count === 3).length + ' har alle tre bedømmelser.');
+    $('big-models').replaceChildren();
+    big.sort((a,b) => (scores.get(b.id)?.language || 0) - (scores.get(a.id)?.language || 0)
+      || a.nominal_parameters_b - b.nominal_parameters_b).forEach(m => {
+      const row = element('tr'), name = element('td'), score = scores.get(m.id);
+      link(name,m.name,m.source_url);
+      const attempts = results.runs.filter(r => r.model_id === m.id);
+      let status = labels[m.availability] || 'Afventer kontrol';
+      if (m.eligibility === 'excluded') status = 'Udeladt';
+      else if (m.eligibility === 'candidate') status = 'Afventer kontrol';
+      else if (score) status = score.count === 3 ? 'Færdig' : 'Foreløbig';
+      else if (attempts.length) status = attempts.some(r => r.story) ? 'Mangler bedømmelse' : 'Ingen færdig tekst';
+      else if (m.availability === 'available') status = 'Klar til test';
+      row.append(name,element('td',m.nominal_parameters_b+'B'),element('td',(score?.count || 0)+'/3'),
+        element('td',score ? format(score.language) : '—'),element('td',status));
+      $('big-models').append(row);
+    });
     renderRanking(); $('run-select').replaceChildren(); $('run-select').disabled = !readable.length;
     if (!readable.length) $('run-select').append(element('option','Ingen fortællinger endnu'));
     readable.forEach(run => { const model = catalog.models.find(item => item.id === run.model_id); const option = element('option',`${model?.name || run.model_id} · prøve ${run.repeat ?? '?'}`); option.value = run.id; $('run-select').append(option); }); renderStory();

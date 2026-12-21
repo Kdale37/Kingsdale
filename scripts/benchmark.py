@@ -30,7 +30,7 @@ PROVIDERS = ['DeepInfra', 'Together', 'Fireworks', 'Groq', 'Cerebras',
              'Mistral', 'OpenAI', 'Cloudflare', 'Parasail', 'Chutes', 'Venice',
              'Friendli', 'Novita']
 LICENSES = {'apache-2.0', 'mit', 'bsd-3-clause', 'cc-by-4.0', 'cc-by-sa-4.0',
-            'llama2', 'llama3', 'llama3.1', 'llama3.2', 'gemma', 'gemma3',
+            'llama2', 'llama3', 'llama3.1', 'llama3.2', 'llama3.3', 'gemma', 'gemma3',
             'gemma-terms-of-use', 'qwen', 'qwen-research', 'lfm1.0'}
 JUDGES = ['openai/gpt-5-mini', 'openai/gpt-4.1-mini', 'openai/gpt-4o-mini']
 SCORES = ('grammar', 'naturalness', 'narrative', 'period')
@@ -148,7 +148,7 @@ def routes(model_id, api=request_json):
             'completion': str(max(row[2] for row in usable)), 'checked_at': now()}
 
 
-def verify_hf(model, api=request_json):
+def verify_hf(model, api=request_json, *, expanded=False):
     identity = model.get('hf_id')
     if not identity:
         raise SetupError('Intet entydigt officielt Hugging Face-modelkort')
@@ -170,7 +170,12 @@ def verify_hf(model, api=request_json):
     if license_name == 'other' and card.get('license_name') in LICENSES:
         license_name = card['license_name']
     model['license'] = license_name if isinstance(license_name, str) else None
-    if model['parameters_b'] > 10:
+    if expanded:
+        # Rounded 70B releases such as Llama 3.3 contain about 70.6B weights.
+        limit = 71 if nominal == 70 else 70
+        if not nominal or not 10 <= nominal <= 70 or not 10 <= model['parameters_b'] <= limit:
+            raise SetupError('Uden for 10–70B efter kontrol af samlet størrelse')
+    elif model['parameters_b'] > 10:
         raise SetupError('Over 10B faktiske samlede parametre (afrunding for nominelle modeller op til 9B)')
     if info.get('private') or info.get('disabled'):
         raise SetupError('Vægtene er private eller deaktiverede')
@@ -441,7 +446,9 @@ def run(args, api=request_json):
         generation_only = getattr(args, 'generation_only', False)
         models = [m for m in catalog['models'] if m.get('availability') == 'available' and m.get('eligibility') == 'eligible'
                   and (not use_hf or m.get('route', {}).get('service') == 'huggingface')]
-        if args.models:
+        if args.models == '10-70B':
+            models = [m for m in models if m.get('cohort') == '10-70B']
+        elif args.models:
             wanted = set(args.models.split(','))
             models = [m for m in models if m['id'] in wanted]
             if wanted - {m['id'] for m in models}:

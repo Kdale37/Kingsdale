@@ -1,6 +1,6 @@
 # Dansk Modelbench
 
-En dansk GitHub Pages-side med et benchmark af små modeller med åbne vægte: tre fortællinger pr. model om at være ung i Danmark i 1980'erne, vurderet anonymt af en billig dommermodel.
+En dansk GitHub Pages-side med et benchmark af små og større modeller med åbne vægte: tre fortællinger pr. model om at være ung i Danmark i 1980'erne, vurderet anonymt af en billig dommermodel.
 
 **Status:** Siden og benchmarkværktøjet er implementeret og testet. `data/results.json` angiver den aktuelle kørselsstatus; kun komplette vurderede prøver rangeres. Kinesiske udviklere, herunder Qwen og DeepSeek, er med i undersøgelsen.
 
@@ -40,7 +40,8 @@ For målinger på GitHub: tilføj `HF_TOKEN` og `OPENAI_API_KEY` i repositoryets
 
 ## Afgrænsning
 
-- Nominelt op til cirka 9B, højst **10B faktiske samlede parametre**, så embeddings/billeddele i nominelle 9B-modeller kan medtages. MoE tælles på alle vægte. Faktisk størrelse kommer fra Hugging Faces `safetensors.total`.
+- Udvidelsen omfatter 22 udvalgte modeller på nominelt 10–70B, med op til 71B faktiske vægte for afrundede 70B-modeller. Vælg `10-70B` i feltet `models` (CLI `--models 10-70B`, standardbackend Hugging Face). Kun pris- og licensverificerede kandidater køres. Det oprindelige budget og alle tidligere prøver bevares. Skønnet om 16–24 GB gælder kun de små modeller.
+- Oprindelig gruppe: nominelt op til cirka 9B, højst **10B faktiske samlede parametre**, så embeddings/billeddele i nominelle 9B-modeller kan medtages. MoE tælles på alle vægte. Faktisk størrelse kommer fra Hugging Faces `safetensors.total`.
 - Kendte officielle små modelfamilier plus opdagelse i Hugging Faces aktuelle routerkatalog. Modeller uden en egnet hosted rute forbliver synlige lokale kandidater. “Alle små modeller” er ikke opnået alene med Hugging Face; der findes heller ingen endelig liste over alle community-finetunes.
 - Downloadidentitet og kendt licensmetadata kontrolleres før kørsel. Llama/Gemma og andre særlige licenser må være med, men er ikke automatisk OSI-open-source. Ukendte `other`-licenser kræver særskilt gennemgang. Gatekeeping kan kræve accept af lokale downloadvilkår.
 - QLoRA på en NVIDIA-GPU med 16–24 GB VRAM, korte sekvenser, batch 1 og checkpointing er et forventeligt udgangspunkt, **ikke en verificeret GPU-test**. Nye arkitekturer kan kræve nye Transformers/PEFT-versioner. 4-bit vægte alene bruger cirka 0,5 GB pr. milliard parametre; træningshukommelse og billeddele kommer oveni. Download normalt officielle vægte til adaptertræning, ikke kun en GGUF til inference.

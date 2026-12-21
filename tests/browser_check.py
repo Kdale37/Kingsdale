@@ -12,8 +12,9 @@ url=f'http://127.0.0.1:{server.server_port}/Kingsdale/'
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  page=browser.new_page(); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(url);page.wait_for_function("document.querySelector('#model-count').textContent==='0'")
- assert page.locator('#ranking-empty').is_visible(); assert page.locator('.model-card').count()>0
+ page.goto(url);page.wait_for_selector('#big-models tr')
+ assert page.locator('#big-models tr').count() >= 22
+ assert page.locator('.model-card').count()>0
  assert not errors,errors
  page.screenshot(path='/tmp/kingsdale-desktop.png',full_page=True)
  page.set_viewport_size({'width':390,'height':844});page.screenshot(path='/tmp/kingsdale-mobile.png',full_page=True)
