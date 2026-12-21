@@ -556,7 +556,7 @@ def run(args, api=request_json):
                     if large:
                         router.configure(payload, model)
                         if row.get('attempt_history') and model['thinking_mode'] == 'default':
-                            payload['max_tokens'] = 8192
+                            payload['max_tokens'] = 12288
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'
                     save()
