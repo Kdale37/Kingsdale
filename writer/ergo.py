@@ -13,14 +13,14 @@ TASK = """Skriv et nyt dansk filosofisk blogindlæg i min stil. Herunder følger
 %s
 </eksempler>
 
-Forestil dig at der bliver udviklet en medicin som gør det muligt for et menneske at leve i 1.000 år. Behandlingen koster 100.000 amerikanske dollars om året i nutidspriser, hvert eneste år resten af livet. Kun de færreste har råd. Hvordan tror jeg mennesker ville reagere hvis medicinen blev tilgængelig? Udforsk det som et tankeeksperiment. Vælg selv hvor diskussionen fører hen. Skriv ca. 600-900 ord. Returnér kun blogindlægget med en overskrift."""
+Forestil dig at der bliver udviklet en medicin som gør det muligt for et menneske at leve i 1.000 år. Behandlingen koster 100.000 amerikanske dollars om året i nutidspriser, hvert eneste år resten af livet. Kun de færreste har råd. Hvordan tror jeg mennesker ville reagere hvis medicinen blev tilgængelig? Udforsk det som et tankeeksperiment. Vælg selv hvor diskussionen fører hen. Skriv ca. 450-650 ord. Returnér kun blogindlægget med en overskrift."""
 
 def payload():
     examples = (ROOT / 'filosofi.txt').read_text(encoding='utf-8')
     assert 5000 <= len(examples.split()) <= 10000
     return dict(model=MODEL, messages=[dict(role='user', content=TASK % examples)],
-                provider=dict(only=['Chutes','Amazon Bedrock'],max_price=dict(prompt=1.2,completion=3.5)),
-                max_tokens=8192,temperature=0.8,stream=False)
+                provider=dict(only=['Chutes'],max_price=dict(prompt=1.2,completion=3.5)),
+                max_tokens=2400,temperature=0.8,stream=False)
 
 def main():
     request = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',

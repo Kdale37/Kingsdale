@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   sample:
-    if: github.event.before == '519ce3385184c667f1e8e471753cd93aee99dd00' && github.run_attempt == 1
+    if: github.event.before == '7e67fff5539347054196b95714d31b4b971951ca' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
