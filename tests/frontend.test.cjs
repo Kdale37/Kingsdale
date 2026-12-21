@@ -57,3 +57,15 @@ test('separate ChatGPT reviews never affect GPT-5 mini scores',async()=>{
  const stale=await render({schema_version:1,runs:[run]},[],group,{'3':{...review,words:211}});
  assert.match(stale.nodes['progress-big'].textContent,/0 af 1/);
 });
+test('the large model table separates built-in reasoning and direct answers',async()=>{
+ const group = [{...models[1],cohort:'over70',nominal_parameters_b:117,thinking_mode:'default'},
+                {...models[0],cohort:'over70',nominal_parameters_b:397,thinking_mode:'off'}];
+ const run={...runs[2],finish_reason:'stop',status:'generated',evaluation:null};
+ const review={words:200,opening:'<img',scores:[4,5,4,3],note:'Eksempel'};
+ const {nodes}=await render({schema_version:1,runs:[run]},[],group,{'3':review});
+ assert.equal(nodes['big-models'].childNodes.length,0);
+ assert.equal(nodes['xl-models'].childNodes.length,2);
+ assert.equal(nodes['xl-models'].childNodes[0].childNodes[5].textContent,'Standard');
+ assert.equal(nodes['xl-models'].childNodes[1].childNodes[5].textContent,'Fra');
+ assert.equal(nodes['xl-models'].childNodes[0].childNodes[3].textContent,'4,5');
+});

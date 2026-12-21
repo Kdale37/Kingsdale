@@ -64,19 +64,13 @@ if (typeof document !== 'undefined') {
     if (Array.isArray(run.evaluation.examples)) run.evaluation.examples.filter(value => typeof value === 'string').forEach(value => $('examples').append(element('li',value)));
     set('word-status',Bench.finite(run.word_count) ? (run.word_count >= 180 && run.word_count <= 220 ? 'Ordgrænse: inden for 180–220 ord.' : 'Ordgrænse: uden for 180–220 ord.') : 'Ordantal: ikke verificeret.');
   }
-  function render() {
-    complete = results.runs.filter(Bench.validRun); readable = results.runs.filter(run => typeof run.story === 'string' && run.story.trim()); ranked = Bench.aggregate(catalog.models, results.runs);
-    set('status',results.status === 'awaiting_judge' && readable.some(reviewFor)
-      ? '10–70B · særskilt vurdering klar · GPT-5 mini afventer'
-      : results.status === 'awaiting_judge' ? 'Fortællinger klar · afventer dommervurdering' : results.status === 'budget_exhausted' ? 'Måling stoppet ved budgetgrænsen' : results.status === 'partial' ? 'Delvis måling · nogle prøver mangler' : complete.length ? 'Målinger tilgængelige · se afgrænsningen nedenfor' : 'Afventer første måling'); set('updated',`Seneste måling: ${results.generated_at ? date(results.generated_at) : 'ingen målinger endnu'}`);
-    set('model-count',String(ranked.length)); set('story-count',String(complete.length));
-    const budget = results.budget || {}, spent = numeric(budget.spent_usd), rate = numeric(budget.usd_dkk_rate), reserved = numeric(budget.reserved_usd), limit = numeric(budget.limit_dkk);
-    set('spent',spent !== null && rate !== null ? `${format(spent * rate)} kr.` : 'Ikke verificeret'); set('budget',limit !== null ? `${format(limit)} kr.` : 'Ikke verificeret');
-    const quoted = budget.cost_basis === 'quoted_token_upper_bound';
-    set('spent-label',quoted ? 'Beregnet forbrug · estimeret DKK' : 'Registreret forbrug · estimeret DKK');
-    set('budget-note',`Reservationer til ikke afklaret forbrug: ${reserved !== null && rate !== null ? format(reserved * rate) + ' kr. (estimat)' : 'Ikke verificeret'}. ${rate !== null ? 'Omregning: ' + format(rate) + ' DKK/USD, planlægningskurs; ikke live valutakurs.' : 'Omregningskurs ikke verificeret.'} ${budget.accounting_status === 'not_started' ? 'Målingen er ikke startet.' : reserved > 0 ? 'Endeligt forbrug er endnu ikke afklaret; reservationer er adskilt fra registreret forbrug.' : 'Kun registreret forbrug er vist.'} ${quoted ? 'Forbruget er et beregnet øvre skøn ud fra rapporterede tokens og kontrollerede offentliggjorte tokenpriser. Cache-rabatter er ikke medregnet; beløbet er ikke verificeret mod en faktura.' : 'Omkostningsgrundlag: ikke verificeret mod en faktura her.'}`);
-    [...new Set(catalog.models.map(model => model.family).filter(value => typeof value === 'string' && value))].sort().forEach(value => { const option = element('option',value); option.value = value; $('family').append(option); });
-    const big = catalog.models.filter(m => m.cohort === '10-70B');
+  function groupColumns(m,attempts) {
+    if (m.cohort !== 'over70') return [];
+    const reported = attempts.some(r => r.generation?.reasoning_tokens > 0);
+    return [element('td',m.thinking_mode === 'default' ? 'Standard' : reported ? 'Fra ønsket · aktivitet målt' : 'Fra')];
+  }
+  function renderGroup(group,progress,target) {
+    const big = catalog.models.filter(m => m.cohort === group);
     const scores = new Map();
     for (const m of big) {
       const samples = readable.filter(run => run.model_id === m.id && reviewFor(run));
@@ -88,9 +82,9 @@ if (typeof document !== 'undefined') {
       scores.set(m.id,{samples,count:samples.length,language:total/(2*samples.length)});
     }
     const tested = big.filter(m => scores.has(m.id));
-    set('progress-big', tested.length + ' af ' + big.length + ' modeller har fået karakter. ' +
+    set(progress, tested.length + ' af ' + big.length + ' modeller har fået karakter. ' +
       tested.filter(m => scores.get(m.id).count === 3).length + ' har alle tre bedømmelser.');
-    $('big-models').replaceChildren();
+    $(target).replaceChildren();
     big.sort((a,b) => (scores.get(b.id)?.language || 0) - (scores.get(a.id)?.language || 0)
       || a.nominal_parameters_b - b.nominal_parameters_b).forEach(m => {
       const row = element('tr'), name = element('td'), score = scores.get(m.id);
@@ -110,9 +104,10 @@ if (typeof document !== 'undefined') {
       else if (m.availability === 'available') status = 'Klar til test';
       else if (m.availability === 'unavailable') status = 'Ingen egnet API-adgang';
       else if (m.availability === 'unpriced') status = 'Pris ubekræftet';
+      if (m.cohort === 'over70' && attempts.some(r => r.error?.includes('HTTP 402'))) status = 'Foreløbig · betaling afvist';
       const links = element('td');
       if (!score) links.textContent = '—';
-      for (const sample of score?.samples || []) {
+      for (const sample of (score?.samples || []).slice().sort((x,y) => x.repeat-y.repeat)) {
         const a = element('a',String(sample.repeat),'sample-link');
         a.href = '?prøve='+encodeURIComponent(sample.id)+'#reader';
         a.title = m.name+' · prøve '+sample.repeat;
@@ -130,9 +125,24 @@ if (typeof document !== 'undefined') {
       }
       row.append(name,element('td',m.nominal_parameters_b+'B'),links,
         element('td',score ? format(score.language) : '—'),
-        element('td',score ? score.samples.filter(x => x.word_count_pass).length+'/3' : '—'),element('td',status));
-      $('big-models').append(row);
+        element('td',score ? score.samples.filter(x => x.word_count_pass).length+'/3' : '—'),...groupColumns(m,attempts),element('td',status));
+      $(target).append(row);
     });
+  }
+  function render() {
+    complete = results.runs.filter(Bench.validRun); readable = results.runs.filter(run => typeof run.story === 'string' && run.story.trim()); ranked = Bench.aggregate(catalog.models, results.runs);
+    set('status',results.status === 'awaiting_judge' && readable.some(reviewFor)
+      ? 'Særskilte vurderinger klar · GPT-5 mini afventer'
+      : results.status === 'awaiting_judge' ? 'Fortællinger klar · afventer dommervurdering' : results.status === 'budget_exhausted' ? 'Måling stoppet ved budgetgrænsen' : results.status === 'partial' ? 'Delvis måling · nogle prøver mangler' : complete.length ? 'Målinger tilgængelige · se afgrænsningen nedenfor' : 'Afventer første måling'); set('updated',`Seneste måling: ${results.generated_at ? date(results.generated_at) : 'ingen målinger endnu'}`);
+    set('model-count',String(ranked.length)); set('story-count',String(complete.length));
+    const budget = results.budget || {}, spent = numeric(budget.spent_usd), rate = numeric(budget.usd_dkk_rate), reserved = numeric(budget.reserved_usd), limit = numeric(budget.limit_dkk);
+    set('spent',spent !== null && rate !== null ? `${format(spent * rate)} kr.` : 'Ikke verificeret'); set('budget',limit !== null ? `${format(limit)} kr.` : 'Ikke verificeret');
+    const quoted = budget.cost_basis === 'quoted_token_upper_bound';
+    set('spent-label',quoted ? 'Beregnet forbrug · estimeret DKK' : 'Registreret forbrug · estimeret DKK');
+    set('budget-note',`Reservationer til ikke afklaret forbrug: ${reserved !== null && rate !== null ? format(reserved * rate) + ' kr. (estimat)' : 'Ikke verificeret'}. ${rate !== null ? 'Omregning: ' + format(rate) + ' DKK/USD, planlægningskurs; ikke live valutakurs.' : 'Omregningskurs ikke verificeret.'} ${budget.accounting_status === 'not_started' ? 'Målingen er ikke startet.' : reserved > 0 ? 'Endeligt forbrug er endnu ikke afklaret; reservationer er adskilt fra registreret forbrug.' : 'Kun registreret forbrug er vist.'} ${quoted ? 'Forbruget er et beregnet øvre skøn ud fra rapporterede tokens og kontrollerede offentliggjorte tokenpriser. Cache-rabatter er ikke medregnet; beløbet er ikke verificeret mod en faktura.' : 'Omkostningsgrundlag: ikke verificeret mod en faktura her.'}`);
+    [...new Set(catalog.models.map(model => model.family).filter(value => typeof value === 'string' && value))].sort().forEach(value => { const option = element('option',value); option.value = value; $('family').append(option); });
+    renderGroup('over70','progress-xl','xl-models');
+    renderGroup('10-70B','progress-big','big-models');
     renderRanking(); $('run-select').replaceChildren(); $('run-select').disabled = !readable.length;
     if (!readable.length) $('run-select').append(element('option','Ingen fortællinger endnu'));
     readable.forEach(run => { const model = catalog.models.find(item => item.id === run.model_id); const option = element('option',`${model?.name || run.model_id} · prøve ${run.repeat ?? '?'}`); option.value = run.id; $('run-select').append(option); });
@@ -147,7 +157,7 @@ if (typeof document !== 'undefined') {
     const failed = results.runs.filter(run => !Bench.validRun(run)); set('failure-count',`(${failed.length})`); $('failure-list').replaceChildren();
     if (!failed.length) $('failure-list').append(element('li','Ingen fejl eller skippede prøver registreret.'));
     failed.forEach(run => { const model = catalog.models.find(item => item.id === run.model_id); const status = {generated:'Afventer vurdering',generation_failed:'Generering fejlet',judge_failed:'Dommer fejlet',failed:'Fejlet',skipped:'Skippet',incomplete:'Ufuldstændig',pending:'Afventer'}[run.status] || 'Ikke komplet'; $('failure-list').append(element('li',`${model?.name || run.model_id || 'Ukendt model'} · prøve ${run.repeat ?? '?'}: ${status}. Ingen gyldig komplet vurdering til ranglisten.`)); });
-    set('catalog-meta',`Katalog kontrolleret: ${date(catalog.checked_at)} · ${catalog.models.length} modeller · markedsført højst ${format(catalog.max_nominal_parameters_b)} mia. · faktisk højst ${format(catalog.max_parameters_b)} mia. samlede parametre${typeof catalog.scope === 'string' ? ' · ' + catalog.scope : ''}`);
+    set('catalog-meta',`Katalog kontrolleret: ${date(catalog.checked_at)} · ${catalog.models.length} modeller · store modeller op til nominelt 1.600 mia.${typeof catalog.scope === 'string' ? ' · ' + catalog.scope : ''}`);
     $('catalog-list').replaceChildren();
     catalog.models.forEach(model => { const card = element('article',undefined,'model-card'); card.append(element('h3',model.name || model.id || 'Ikke verificeret'),element('span',labels[model.eligibility] || 'Ikke verificeret','badge')); const dl = element('dl'); [['Familie',model.family],[model.eligibility === 'eligible' ? 'Faktiske parametre' : 'Oplyst størrelse',Bench.finite(model.parameters_b) ? `${format(model.parameters_b)} mia.` : null],['Licens',model.license],['Licensstatus',labels[model.license_status] || model.license_status],['Adgang',labels[model.availability]]].forEach(([name,value]) => dl.append(element('dt',name),element('dd',typeof value === 'string' && value ? value : 'Ikke verificeret'))); card.append(dl); if (model.availability === 'unpriced') card.append(element('p','Ruten er aktiv, men modellen kan ikke køres inden for budgettet, før tokenprisen er verificeret.','small muted')); if (typeof model.reason === 'string' && model.reason) card.append(element('p',model.reason,'small muted')); if (model.gated) card.append(element('p','Download kan kræve godkendelse.','small muted')); if (model.eligibility === 'candidate') card.append(element('p','Download og tilladt finjustering er endnu ikke fuldt verificeret til denne måling.','small muted')); link(card,'Modelkort / download ↗',model.source_url); $('catalog-list').append(card); });
     if (!catalog.models.length) $('catalog-list').append(element('p','Kandidatlisten er endnu ikke tilgængelig.','empty'));

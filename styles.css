@@ -2,5 +2,7 @@
 
 .sample-link{display:inline-block;padding:5px 10px;margin:2px 3px 2px 0;border:1px solid var(--line);border-radius:5px;text-decoration:none}
 .sample-link:hover,.sample-link:focus{background:var(--ink);color:white}
-#big-models td:nth-child(3){white-space:nowrap}
+#xl-models td:nth-child(3),#big-models td:nth-child(3){white-space:nowrap}
 #store table{min-width:630px}
+
+#over70 table{min-width:740px}nav{flex-wrap:wrap}
