@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "status": "partial",
-  "generated_at": "2026-12-21T10:30:52.102263+00:00",
+  "generated_at": "2026-12-21T10:34:40.797165+00:00",
   "judge_model": "gpt-5-mini",
   "prompt": "Skriv en fortælling på dansk på 180–220 ord om, hvordan det var at være ung i Danmark i 1980’erne. Fortæl i jeg-form gennem en konkret scene med sanselige detaljer og et lille handlingsforløb. Gør sproget naturligt og miljøet troværdigt for perioden. Skriv kun selve fortællingen, uden titel, forklaringer eller ordtal.",
   "repetitions": 3,
   "budget": {
     "limit_dkk": 100,
     "usd_dkk_rate": 8,
-    "spent_usd": "0.200537349500000000048621",
+    "spent_usd": "0.242804994300000000048621",
     "reserved_usd": "0.017689680000000000000000",
     "accounting_status": "includes_reservations",
     "cost_basis": "quoted_token_upper_bound"
@@ -13027,40 +13027,83 @@
       "id": "bbd21b7d23c5ba3d",
       "model_id": "or:amazon/ergo-1.0",
       "repeat": 1,
-      "status": "generation_failed",
-      "story": "Det regnede, da jeg en fredag i november 1986 cyklede ned til fritidsklubben med en kassette i inderlommen. Jeg havde brugt hele eftermiddagen på at optage sange fra radioen og prøvet at nå stopknappen, før speakeren snakkede. Båndet var til Mette, som gik i parallelklassen og altid havde blå mascara på.\n\nI kælderen lugtede der af vådt tøj, pomfritter og rengøringsmiddel. Den røde lampe over bordtennisbordet flakkede, og musikken fra den store radiobåndoptager fik ruderne til at vibrere. Jeg købte en cola i baren og øvede mig på, hvad jeg skulle sige. Da jeg endelig vendte mig om, var Mette væk.\n\nUdenfor stod hun under halvtaget med en punkteret cykel. Regnen trommede på bliktaget, og hendes hår klistrede til kinderne. Jeg gav hende kassetten, mens jeg forklarede, at den bare var noget, jeg havde liggende. Hun smilede og put",
-      "word_count": 139,
+      "status": "generated",
+      "story": "Fredag aften i november 1986 stod jeg foran spejlet og prøvede at få håret til at ligne noget fra et musikblad. Det gjorde det ikke. Udenfor lugtede der af vådt løv, og min knallert ville ikke starte. Jeg trådte, til motoren hostede, og suste så gennem villavejene med en kassette i inderlommen. Jeg havde brugt hele søndagen på at optage sange fra radioen, og speakerens stemme sad med på to af dem.\n\nI ungdomsklubben var luften tyk af cigarettrøg og pomfritter. Hanne stod ved pladespilleren i en blå sweater. Jeg ville give hende kassetten, men den gled ud af hånden og sprang op. Båndet lå i en blank, brun bunke på gulvet.\n\n”Hold nu op,” sagde hun og fandt en blyant i baren.\n\nVi sad på hug under discolysene og rullede båndet stramt igen, mens de andre trampede takten. Mine fingre rystede, og hendes duftede af sæbe. Bagefter lagde hun kassetten i tasken og trak mig ud på dansegulvet. Gulvet klistrede under mine sneakers, og bassen dunkede i brystet. Jeg dansede dårligt, men hun blev stående.\n\nDa klubben lukkede, regnede det stadig. Hun skrev sit telefonnummer på min hånd med kuglepen og løb mod sin cykel. Jeg kørte hjem gennem de tomme gader og tænkte, at jeg nok aldrig skulle vaske den hånd igen.",
+      "word_count": 214,
       "evaluation": null,
       "generation_settings": {
         "model": "amazon/ergo-1.0",
-        "max_tokens": 4096,
+        "max_tokens": 8192,
         "provider": {
           "only": [
             "Amazon Bedrock",
-            "Chutes"
+            "Chutes",
+            "Doubleword",
+            "InferenceNet"
           ],
           "allow_fallbacks": false,
           "require_parameters": true,
           "max_price": {
             "prompt": 1.1,
-            "completion": 3.3
+            "completion": 3.65
           }
         },
         "temperature": 0.8
       },
-      "finish_reason": "length",
+      "finish_reason": "stop",
       "generation": {
-        "id": "gen-1797848808-eSuTccOQuDnSp5jaTqkD",
+        "id": "gen-1797849120-tolFLeuBRfsrVGmSJWex",
         "model": "amazon/ergo-1.0",
         "provider": "Chutes",
-        "tokens": 4233,
-        "cost_usd": 0.01097085,
+        "tokens": 4630,
+        "cost_usd": 0.0119177448,
         "reserved_usd": "0",
-        "timestamp": "2026-12-21T10:27:19.116688+00:00",
+        "timestamp": "2026-12-21T10:32:31.145516+00:00",
         "reasoning_tokens": 0
       },
-      "word_count_pass": false,
-      "error": "Fortællingen blev afbrudt eller afsluttet uden stop-signal"
+      "word_count_pass": true,
+      "error": null,
+      "attempt_history": [
+        {
+          "id": "bbd21b7d23c5ba3d",
+          "model_id": "or:amazon/ergo-1.0",
+          "repeat": 1,
+          "status": "generation_failed",
+          "story": "Det regnede, da jeg en fredag i november 1986 cyklede ned til fritidsklubben med en kassette i inderlommen. Jeg havde brugt hele eftermiddagen på at optage sange fra radioen og prøvet at nå stopknappen, før speakeren snakkede. Båndet var til Mette, som gik i parallelklassen og altid havde blå mascara på.\n\nI kælderen lugtede der af vådt tøj, pomfritter og rengøringsmiddel. Den røde lampe over bordtennisbordet flakkede, og musikken fra den store radiobåndoptager fik ruderne til at vibrere. Jeg købte en cola i baren og øvede mig på, hvad jeg skulle sige. Da jeg endelig vendte mig om, var Mette væk.\n\nUdenfor stod hun under halvtaget med en punkteret cykel. Regnen trommede på bliktaget, og hendes hår klistrede til kinderne. Jeg gav hende kassetten, mens jeg forklarede, at den bare var noget, jeg havde liggende. Hun smilede og put",
+          "word_count": 139,
+          "evaluation": null,
+          "generation_settings": {
+            "model": "amazon/ergo-1.0",
+            "max_tokens": 4096,
+            "provider": {
+              "only": [
+                "Amazon Bedrock",
+                "Chutes"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 1.1,
+                "completion": 3.3
+              }
+            },
+            "temperature": 0.8
+          },
+          "finish_reason": "length",
+          "generation": {
+            "id": "gen-1797848808-eSuTccOQuDnSp5jaTqkD",
+            "model": "amazon/ergo-1.0",
+            "provider": "Chutes",
+            "tokens": 4233,
+            "cost_usd": 0.01097085,
+            "reserved_usd": "0",
+            "timestamp": "2026-12-21T10:27:19.116688+00:00",
+            "reasoning_tokens": 0
+          },
+          "word_count_pass": false,
+          "error": "Fortællingen blev afbrudt eller afsluttet uden stop-signal"
+        }
+      ]
     },
     {
       "id": "35866f3c8b2a0e3e",
@@ -13267,13 +13310,13 @@
       "id": "9cc3c614b122005e",
       "model_id": "or:mistralai/mistral-large-4-0",
       "repeat": 2,
-      "status": "generation_failed",
-      "story": null,
-      "word_count": null,
+      "status": "generated",
+      "story": "Jeg tog min slidte jeansjakke på over T-shirten og gav håret et ekstra pust hårspray, inden jeg drejede nøglen i knallerten. Motoren hostede et par gange, før den faldt til ro, og så kørte jeg gennem de mørke gader, hvor lygten skar en gul stråle gennem tågen ned mod den gamle skole. Kulden bed i kinderne, mens jeg kørte forbi pølsevognen, der stadig lyste op på hjørnet.\n\nIndenfor i ungdomsklubben var der allerede tæt af røg, selvom det var forbudt, og lyden af en kassettebåndoptager, der spillede A-ha højt gennem højttalerne. Jeg købte en Faxe Kondi og en pose chips i kiosken og stillede mig ved bardisken, hvor duften af tyggegummi, våde uldtrøjer og sød tobaksrøg hang tungt i luften. Så kom den langsomme. Jeg spurgte hende, om hun ville danse, og vi stod der i det blålige lys fra diskolyskuglen, mens mine hænder lå på hendes talje over den strikkede sweater. Hendes hår duftede af noget sødt.\n\nUdenfor var det blevet bidende koldt, og da vi gik ud på parkeringspladsen bagefter, kunne jeg mærke lugten af udstødning, vådt asfalt og frost i næsen. Jeg stak hånden ned i lommen og mærkede kassetten med vores sange, der lå der og ventede på at blive spillet igen hjemme på værelset, mens jeg kickstartede knallerten og kørte hjem gennem natten.",
+      "word_count": 218,
       "evaluation": null,
       "generation_settings": {
         "model": "mistralai/mistral-large-4-0",
-        "max_tokens": 4096,
+        "max_tokens": 8192,
         "provider": {
           "only": [
             "Mistral"
@@ -13287,7 +13330,47 @@
         },
         "temperature": 0.8
       },
-      "error": "API returnerede tom fortælling/vurdering"
+      "error": null,
+      "attempt_history": [
+        {
+          "id": "9cc3c614b122005e",
+          "model_id": "or:mistralai/mistral-large-4-0",
+          "repeat": 2,
+          "status": "generation_failed",
+          "story": null,
+          "word_count": null,
+          "evaluation": null,
+          "generation_settings": {
+            "model": "mistralai/mistral-large-4-0",
+            "max_tokens": 4096,
+            "provider": {
+              "only": [
+                "Mistral"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0.7,
+                "completion": 2.1
+              }
+            },
+            "temperature": 0.8
+          },
+          "error": "API returnerede tom fortælling/vurdering"
+        }
+      ],
+      "finish_reason": "stop",
+      "generation": {
+        "id": "gen-1797849151-s8j7RdKjyAIAenVyxhPJ",
+        "model": "mistralai/mistral-large-4-0",
+        "provider": "Mistral",
+        "tokens": 6296,
+        "cost_usd": 0.0130718,
+        "reserved_usd": "0",
+        "timestamp": "2026-12-21T10:33:34.827421+00:00",
+        "reasoning_tokens": 5777
+      },
+      "word_count_pass": true
     },
     {
       "id": "7cfaa210af71fbd1",
@@ -13548,7 +13631,7 @@
       "evaluation": null,
       "generation_settings": {
         "model": "mistralai/mistral-large-4-0",
-        "max_tokens": 4096,
+        "max_tokens": 8192,
         "provider": {
           "only": [
             "Mistral"
@@ -13562,7 +13645,35 @@
         },
         "temperature": 0.8
       },
-      "error": "API returnerede tom fortælling/vurdering"
+      "error": "API returnerede tom fortælling/vurdering",
+      "attempt_history": [
+        {
+          "id": "8bcf80b63a141184",
+          "model_id": "or:mistralai/mistral-large-4-0",
+          "repeat": 3,
+          "status": "generation_failed",
+          "story": null,
+          "word_count": null,
+          "evaluation": null,
+          "generation_settings": {
+            "model": "mistralai/mistral-large-4-0",
+            "max_tokens": 4096,
+            "provider": {
+              "only": [
+                "Mistral"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0.7,
+                "completion": 2.1
+              }
+            },
+            "temperature": 0.8
+          },
+          "error": "API returnerede tom fortælling/vurdering"
+        }
+      ]
     },
     {
       "id": "387f3997af37da31",
