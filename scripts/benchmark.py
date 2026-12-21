@@ -28,7 +28,7 @@ API = 'https://openrouter.ai/api/v1'
 PROVIDERS = ['DeepInfra', 'Together', 'Fireworks', 'Groq', 'Cerebras',
              'SambaNova', 'Google', 'Google Vertex', 'Azure', 'Amazon Bedrock',
              'Mistral', 'OpenAI', 'Cloudflare', 'Parasail', 'Chutes', 'Venice',
-             'Friendli', 'Novita', 'Together AI', 'Fireworks AI', 'Nebius', 'NVIDIA', 'NScale', 'Scaleway', 'OVHcloud', 'Baseten', 'Clarifai', 'DeepInfra Turbo']
+             'Friendli', 'Novita', 'Together AI', 'Fireworks AI', 'Nebius', 'NVIDIA', 'NScale', 'Scaleway', 'OVHcloud', 'Baseten', 'Clarifai', 'DeepInfra Turbo', 'OpenInference', 'Amazon', 'Google Vertex AI', 'CoreWeave', 'Cohere', 'InferenceNet', 'Doubleword', 'Relace', 'DeepStation', 'Hugging Face', 'AtlasCloud EU', 'Lambda', 'Hyperbolic', 'Perplexity', 'Mistral AI', 'NextBit', 'GMICloud', 'Nscale', 'Fireworks AI (EU)', 'Featherless', 'Featherless AI']
 LICENSES = {'apache-2.0', 'mit', 'bsd-3-clause', 'cc-by-4.0', 'cc-by-sa-4.0',
             'llama2', 'llama3', 'llama3.1', 'llama3.2', 'llama3.3', 'gemma', 'gemma3',
             'gemma-terms-of-use', 'qwen', 'qwen-research', 'lfm1.0'}
@@ -555,6 +555,8 @@ def run(args, api=request_json):
                         payload.pop('temperature', None)
                     if large:
                         router.configure(payload, model)
+                        if row.get('attempt_history') and model['thinking_mode'] == 'default':
+                            payload['max_tokens'] = 8192
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'
                     save()

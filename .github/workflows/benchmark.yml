@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
   benchmark:
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event.before == '96f6b9d81a8295943b072fd3ce7aeac98cdda724' && github.run_attempt == 1))
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event.before == '798d4e50bc31b7cc5e8a6c934d446713153215a3' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -52,7 +52,7 @@ jobs:
         if: github.event_name == 'push'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 scripts/benchmark.py run --backend openrouter --models large-nine --generation-only
+        run: python3 scripts/benchmark.py run --backend openrouter --models large-nine --generation-only --retry-failed
       - name: Generate missing stories through OpenRouter
         if: inputs.router_missing
         env:
