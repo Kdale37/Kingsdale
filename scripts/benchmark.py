@@ -28,7 +28,7 @@ API = 'https://openrouter.ai/api/v1'
 PROVIDERS = ['DeepInfra', 'Together', 'Fireworks', 'Groq', 'Cerebras',
              'SambaNova', 'Google', 'Google Vertex', 'Azure', 'Amazon Bedrock',
              'Mistral', 'OpenAI', 'Cloudflare', 'Parasail', 'Chutes', 'Venice',
-             'Friendli', 'Novita']
+             'Friendli', 'Novita', 'Together AI', 'Fireworks AI', 'Nebius', 'NVIDIA', 'NScale', 'Scaleway', 'OVHcloud', 'Baseten', 'Clarifai', 'DeepInfra Turbo']
 LICENSES = {'apache-2.0', 'mit', 'bsd-3-clause', 'cc-by-4.0', 'cc-by-sa-4.0',
             'llama2', 'llama3', 'llama3.1', 'llama3.2', 'llama3.3', 'gemma', 'gemma3',
             'gemma-terms-of-use', 'qwen', 'qwen-research', 'lfm1.0'}
@@ -535,6 +535,10 @@ def run(args, api=request_json):
                         payload = make_payload(model.get('router_id',model['id']), messages, model_routes[model['id']],
                                                4096 if router_prose else 1536,
                                                model.get('supported_parameters', []))
+                    if router_prose and payload['model'] == 'openai/gpt-oss-20b':
+                        # This model needs reasoning. Use default effort and omit optional controls.
+                        payload.pop('reasoning', None)
+                        payload.pop('temperature', None)
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'
                     save()

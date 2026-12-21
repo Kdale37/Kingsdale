@@ -5,6 +5,10 @@ on:
     paths: ['.github/workflows/benchmark.yml']
   workflow_dispatch:
     inputs:
+      router_missing:
+        description: OpenRouter only, missing 10–70B stories (no judge, includes previous empty HF answers)
+        type: boolean
+        default: false
       budget_dkk:
         description: Budget for this result set, max 100 DKK (existing spend retained)
         default: '100'
@@ -34,10 +38,7 @@ concurrency:
 
 jobs:
   benchmark:
-    if: >-
-      github.ref == 'refs/heads/master' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event.before == '83f39cb416af250de20f0dac80b6e9cc59e517f7' && github.run_attempt == 1))
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event.before == '9e5531d8058b3b049ec08feb92afbbe8a54c0672' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -48,14 +49,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Generate missing stories through OpenRouter
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || inputs.router_missing
         env:
+          BENCH_BUDGET: ${{ inputs.budget_dkk || '100' }}
+          BENCH_RATE: ${{ inputs.usd_dkk_rate || '8' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           test -n "$OPENROUTER_API_KEY" || { echo 'Missing OPENROUTER_API_KEY'; exit 1; }
-          python3 scripts/benchmark.py run --backend openrouter --models missing-10-70B --generation-only --retry-failed --budget-dkk 100 --usd-dkk-rate 8
+          python3 scripts/benchmark.py run --backend openrouter --models missing-10-70B --generation-only --retry-failed --budget-dkk "$BENCH_BUDGET" --usd-dkk-rate "$BENCH_RATE"
       - name: Check credential presence without revealing it
-        if: github.event_name == 'workflow_dispatch'
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.router_missing }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -69,12 +72,12 @@ jobs:
               sys.exit('Missing repository secrets: ' + ', '.join(missing))
           PY
       - name: Update catalogue and run or resume
-        if: github.event_name == 'workflow_dispatch'
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.router_missing }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          BENCH_BUDGET: ${{ inputs.budget_dkk }}
-          BENCH_RATE: ${{ inputs.usd_dkk_rate }}
+          BENCH_BUDGET: ${{ inputs.budget_dkk || '100' }}
+          BENCH_RATE: ${{ inputs.usd_dkk_rate || '8' }}
           BENCH_MODELS: ${{ inputs.models }}
           BENCH_RETRY: ${{ inputs.retry_failed }}
           BENCH_GENERATION_ONLY: ${{ inputs.generation_only }}
