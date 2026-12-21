@@ -1,5 +1,8 @@
 name: Benchmark Danish prose
 on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/benchmark.yml']
   workflow_dispatch:
     inputs:
       budget_dkk:
@@ -31,7 +34,10 @@ concurrency:
 
 jobs:
   benchmark:
-    if: github.ref == 'refs/heads/master'
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.event.before == 'ba5492e99fc4fd31ee784e2f85732a453f71a21f' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -58,9 +64,9 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          BENCH_BUDGET: ${{ inputs.budget_dkk }}
-          BENCH_RATE: ${{ inputs.usd_dkk_rate }}
-          BENCH_MODELS: ${{ inputs.models }}
+          BENCH_BUDGET: ${{ inputs.budget_dkk || '100' }}
+          BENCH_RATE: ${{ inputs.usd_dkk_rate || '8' }}
+          BENCH_MODELS: ${{ github.event_name == 'push' && '10-70B' || inputs.models }}
           BENCH_RETRY: ${{ inputs.retry_failed }}
           BENCH_GENERATION_ONLY: ${{ inputs.generation_only }}
         run: |
