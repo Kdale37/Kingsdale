@@ -371,6 +371,9 @@ def paid_call(payload, route, budget, key, api=request_json):
                 'provider': response.get('provider'), 'tokens': usage.get('total_tokens'),
                 'cost_usd': actual, 'reserved_usd': str(reserved) if actual is None else '0',
                 'timestamp': now()}
+    details = usage.get('completion_tokens_details') or {}
+    if isinstance(details, dict) and 'reasoning_tokens' in details:
+        metadata['reasoning_tokens'] = details['reasoning_tokens']
     if route.get('service'):
         metadata.update(service=route['service'], requested_provider=route['providers'][0],
                         cost_basis='quoted_token_upper_bound', price_source=route['source_url'])
@@ -447,8 +450,13 @@ def run(args, api=request_json):
         models = [m for m in catalog['models'] if m.get('availability') == 'available' and m.get('eligibility') == 'eligible'
                   and (not use_hf or m.get('route', {}).get('service') == 'huggingface')]
         router_prose = not use_hf and generation_only and args.models == 'missing-10-70B'
+        large = not use_hf and generation_only and args.models == 'large-nine'
+        router_prose = router_prose or large
         if router_prose:
-            import router_prose as router
+            if large:
+                import large_prose as router
+            else:
+                import router_prose as router
             models = router.select(catalog, results, api)
             if not args.dry_run:
                 write_json(catalog_path, catalog)
@@ -491,6 +499,9 @@ def run(args, api=request_json):
         results['catalog_checked_at'] = catalog['checked_at']
         save = lambda: write_json(path, results)
         budget = Budget(results, save, args.budget_dkk, args.usd_dkk_rate)
+        if large:
+            router.cap(results, budget)
+            save()
         if use_hf:
             results['backend'] = 'huggingface_openai'
             results['budget']['cost_basis'] = 'quoted_token_upper_bound'
@@ -542,6 +553,8 @@ def run(args, api=request_json):
                         else:
                             payload.pop('reasoning', None)
                         payload.pop('temperature', None)
+                    if large:
+                        router.configure(payload, model)
                     row['generation_settings'] = {k: v for k, v in payload.items() if k != 'messages'}
                     row['status'] = 'generating'
                     save()
