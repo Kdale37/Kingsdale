@@ -74,3 +74,9 @@ Workflowets `generation_only` (CLI `--generation-only`) kan kontrollere HF-gener
 ## Særskilt vurdering af 10–70B · 21. december 2026
 
 24 færdige tekster fra otte modeller har fået en separat ChatGPT-vurdering, efter at den sædvanlige dommer afviste API-adgangen. Én tekst var kendt på forhånd. Rækkefølgen blev blandet, og modelnavnene blev fjernet ved læsningen. De fire tal i `catalog.prose_reviews` følger rækkefølgen grammatik, naturlighed, fortælling og tidsmiljø. Hver vurdering identificeres af prøve-id, ordtal og tekstens åbning. Den indgår ikke i hovedranglisten. De tre tomme svar fra Qwen3.5 27B har ingen karakter. Alle oprindelige data og reservationer ligger fortsat i results.json.
+
+## OpenRouter · supplerende skriveprøver 21. december 2026
+
+Vælg `router_missing` ved manuel kørsel i GitHub Actions med `OPENROUTER_API_KEY`. Funktionen bruger kun OpenRouter og genererer kun manglende tekster i den afgrænsede gruppe i scripts/router_prose.py. Tidligere fejl kan genforsøges, og forbrug og reservationer bevares. Der er intet særskilt licensfilter i denne skriveprøve. Licensmetadata og begrænsninger for finjustering skal vurderes separat.
+
+Yderligere otte modeller gav hver tre færdige tekster. Den supplerende bedømmelse følger samme skala og ligger separat fra GPT-5 mini. De to første OpenRouter-partier blev bedømt i blandet rækkefølge uden modelnavne på teksterne. Ved den sidste GPT-OSS-tekst var modellen kendt. OpenRouter bruger op til 4096 tokens og så vidt muligt temperatur 0,8. GPT-OSS bruger leverandørens standardindstillinger og ved tomt svar lavt ræsonneringsniveau. Modelversion, udbyder, genereringsindstillinger og det lave prøveantal begrænser generaliserbarheden.
