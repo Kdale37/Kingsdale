@@ -1,0 +1,24 @@
+name: NN Writer - Ergo prose
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/ergo-writer.yml']
+permissions:
+  contents: write
+jobs:
+  sample:
+    if: github.event.before == '6edf6850430379b1838e1d5a3fe0e1ebcd147345' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 writer/ergo.py
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Save raw output and usage
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add writer/1000-aar-ergo.txt writer/1000-aar-meta.json
+          git commit -m 'Save unedited Amazon Ergo writing sample and usage'
+          git push origin HEAD:master
