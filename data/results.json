@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "partial",
-  "generated_at": "2026-12-21T10:34:40.797165+00:00",
+  "generated_at": "2026-12-21T10:36:23.217141+00:00",
   "judge_model": "gpt-5-mini",
   "prompt": "Skriv en fortælling på dansk på 180–220 ord om, hvordan det var at være ung i Danmark i 1980’erne. Fortæl i jeg-form gennem en konkret scene med sanselige detaljer og et lille handlingsforløb. Gør sproget naturligt og miljøet troværdigt for perioden. Skriv kun selve fortællingen, uden titel, forklaringer eller ordtal.",
   "repetitions": 3,
@@ -9,7 +9,7 @@
     "limit_dkk": 100,
     "usd_dkk_rate": 8,
     "spent_usd": "0.242804994300000000048621",
-    "reserved_usd": "0.017689680000000000000000",
+    "reserved_usd": "0.046780980000000000000000",
     "accounting_status": "includes_reservations",
     "cost_basis": "quoted_token_upper_bound"
   },
@@ -13631,7 +13631,7 @@
       "evaluation": null,
       "generation_settings": {
         "model": "mistralai/mistral-large-4-0",
-        "max_tokens": 8192,
+        "max_tokens": 12288,
         "provider": {
           "only": [
             "Mistral"
@@ -13645,7 +13645,7 @@
         },
         "temperature": 0.8
       },
-      "error": "API returnerede tom fortælling/vurdering",
+      "error": "HTTP 402 fra openrouter.ai",
       "attempt_history": [
         {
           "id": "8bcf80b63a141184",
@@ -13658,6 +13658,32 @@
           "generation_settings": {
             "model": "mistralai/mistral-large-4-0",
             "max_tokens": 4096,
+            "provider": {
+              "only": [
+                "Mistral"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0.7,
+                "completion": 2.1
+              }
+            },
+            "temperature": 0.8
+          },
+          "error": "API returnerede tom fortælling/vurdering"
+        },
+        {
+          "id": "8bcf80b63a141184",
+          "model_id": "or:mistralai/mistral-large-4-0",
+          "repeat": 3,
+          "status": "generation_failed",
+          "story": null,
+          "word_count": null,
+          "evaluation": null,
+          "generation_settings": {
+            "model": "mistralai/mistral-large-4-0",
+            "max_tokens": 8192,
             "provider": {
               "only": [
                 "Mistral"
