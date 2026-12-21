@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T09:49:41.202108+00:00",
+  "checked_at": "2026-12-21T09:51:11.274418+00:00",
   "status": "checked",
   "max_parameters_b": 71,
   "scope": "Hugging Face: små modeller og udvalgte modeller på 10–70B. Aktiv adgang og verificerbar pris vises separat.",
@@ -19,7 +19,7 @@
       "source_url": "https://huggingface.co/google/gemma-4-12B-it",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.208387+00:00",
+      "verified_at": "2026-12-21T09:51:04.646579+00:00",
       "hf_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -38,7 +38,7 @@
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.252859+00:00",
+      "verified_at": "2026-12-21T09:51:04.715518+00:00",
       "hf_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -50,7 +50,7 @@
         ],
         "prompt": "7E-8",
         "completion": "3.4E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -69,7 +69,7 @@
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.310056+00:00",
+      "verified_at": "2026-12-21T09:51:04.785156+00:00",
       "hf_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -81,7 +81,7 @@
         ],
         "prompt": "1.4E-7",
         "completion": "4E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -100,7 +100,7 @@
       "source_url": "https://huggingface.co/google/gemma-3-12b-it",
       "license": "gemma",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:37.354776+00:00",
+      "verified_at": "2026-12-21T09:51:04.861286+00:00",
       "hf_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -112,7 +112,7 @@
         ],
         "prompt": "5E-8",
         "completion": "1.5E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -131,7 +131,7 @@
       "source_url": "https://huggingface.co/google/gemma-3-27b-it",
       "license": "gemma",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:37.400204+00:00",
+      "verified_at": "2026-12-21T09:51:04.931098+00:00",
       "hf_revision": "005ad3404e59d6023443cb575daa05336842228a",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -143,7 +143,7 @@
         ],
         "prompt": "8E-8",
         "completion": "1.6E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -162,7 +162,7 @@
       "source_url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.452361+00:00",
+      "verified_at": "2026-12-21T09:51:05.014598+00:00",
       "hf_revision": "d5c22c88d8d86ab6a1eb7a0a804720a111810dee",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -181,7 +181,7 @@
       "source_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.495422+00:00",
+      "verified_at": "2026-12-21T09:51:05.085042+00:00",
       "hf_revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -200,13 +200,13 @@
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.538616+00:00",
+      "verified_at": "2026-12-21T09:51:05.150083+00:00",
       "hf_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "live_providers": [
         "deepinfra"
-      ]
+      ],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "hf:Qwen/Qwen3-14B",
@@ -222,7 +222,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.582335+00:00",
+      "verified_at": "2026-12-21T09:51:05.216166+00:00",
       "hf_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -234,7 +234,7 @@
         ],
         "prompt": "1.2E-7",
         "completion": "2.4E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -253,7 +253,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3-32B",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.624119+00:00",
+      "verified_at": "2026-12-21T09:51:05.300632+00:00",
       "hf_revision": "9216db5781bf21249d130ec9da846c4624c16137",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -265,7 +265,7 @@
         ],
         "prompt": "8E-8",
         "completion": "2.8E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -284,7 +284,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.667542+00:00",
+      "verified_at": "2026-12-21T09:51:05.379850+00:00",
       "hf_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -296,7 +296,7 @@
         ],
         "prompt": "2.6E-7",
         "completion": "0.0000026",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -315,13 +315,13 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.710291+00:00",
+      "verified_at": "2026-12-21T09:51:05.453169+00:00",
       "hf_revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "live_providers": [
         "deepinfra"
-      ]
+      ],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "hf:Qwen/Qwen3-30B-A3B-Instruct-2507",
@@ -337,13 +337,13 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.754643+00:00",
+      "verified_at": "2026-12-21T09:51:05.517530+00:00",
       "hf_revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "live_providers": [
         "nebius"
-      ]
+      ],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "hf:nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -374,7 +374,7 @@
       "source_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
       "license": "llama3.3",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:37.845067+00:00",
+      "verified_at": "2026-12-21T09:51:05.657773+00:00",
       "hf_revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -386,7 +386,7 @@
         ],
         "prompt": "1E-7",
         "completion": "3.2E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -405,11 +405,11 @@
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct",
       "license": "llama3.1",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:37.905035+00:00",
+      "verified_at": "2026-12-21T09:51:05.734037+00:00",
       "hf_revision": "1605565b47bb9346c5515c34102e054115b4f98b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
-      "live_providers": []
+      "live_providers": [],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "hf:microsoft/phi-4",
@@ -425,7 +425,7 @@
       "source_url": "https://huggingface.co/microsoft/phi-4",
       "license": "mit",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.951163+00:00",
+      "verified_at": "2026-12-21T09:51:05.810603+00:00",
       "hf_revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "route": {
@@ -437,7 +437,7 @@
         ],
         "prompt": "7E-8",
         "completion": "1.4E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -456,7 +456,7 @@
       "source_url": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:37.994475+00:00",
+      "verified_at": "2026-12-21T09:51:05.872507+00:00",
       "hf_revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -490,7 +490,7 @@
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
       "license": "mit",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.073553+00:00",
+      "verified_at": "2026-12-21T09:51:06.008608+00:00",
       "hf_revision": "711ad2ea6aa40cfca18895e8aca02ab92df1a746",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -524,7 +524,7 @@
       "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.160417+00:00",
+      "verified_at": "2026-12-21T09:51:06.154813+00:00",
       "hf_revision": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -541,7 +541,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.203425+00:00",
+      "verified_at": "2026-12-21T09:51:06.230688+00:00",
       "hf_revision": "683d002dd99d8f95104d31e70391a39348857f4e",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 7.0,
@@ -588,7 +588,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.289014+00:00",
+      "verified_at": "2026-12-21T09:51:06.370778+00:00",
       "hf_revision": "6a6f4aa4197940add57724a7707d069478df56b1",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -608,7 +608,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.331043+00:00",
+      "verified_at": "2026-12-21T09:51:06.437472+00:00",
       "hf_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -628,7 +628,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.386056+00:00",
+      "verified_at": "2026-12-21T09:51:06.506133+00:00",
       "hf_revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -687,7 +687,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/google/gemma-2-2b-it",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:38.564095+00:00",
+      "verified_at": "2026-12-21T09:51:06.807870+00:00",
       "hf_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -707,7 +707,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/google/gemma-2b-it",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:38.606700+00:00",
+      "verified_at": "2026-12-21T09:51:06.873030+00:00",
       "hf_revision": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -727,7 +727,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/google/gemma-3-1b-it",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:38.647410+00:00",
+      "verified_at": "2026-12-21T09:51:06.938449+00:00",
       "hf_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -747,7 +747,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/google/gemma-7b-it",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:38.688780+00:00",
+      "verified_at": "2026-12-21T09:51:07.021297+00:00",
       "hf_revision": "9c5798d27f588501ce1e108079d2a19e4c3a2353",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -767,7 +767,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/google/gemma-3-4b-it",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:38.732636+00:00",
+      "verified_at": "2026-12-21T09:51:07.089165+00:00",
       "hf_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -795,7 +795,7 @@
         ],
         "prompt": "5E-8",
         "completion": "1E-7",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -812,7 +812,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.777240+00:00",
+      "verified_at": "2026-12-21T09:51:07.161393+00:00",
       "hf_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -829,7 +829,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.821864+00:00",
+      "verified_at": "2026-12-21T09:51:07.232741+00:00",
       "hf_revision": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -846,7 +846,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.866432+00:00",
+      "verified_at": "2026-12-21T09:51:07.329885+00:00",
       "hf_revision": "d5f01a3ea75f088947be3aae039f4ad52837dfde",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -880,7 +880,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:38.907627+00:00",
+      "verified_at": "2026-12-21T09:51:07.395944+00:00",
       "hf_revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -906,8 +906,8 @@
         "top_p"
       ],
       "nominal_parameters_b": 8.0,
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
-      "live_providers": []
+      "live_providers": [],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "inference-net/schematron-v2-small",
@@ -950,7 +950,7 @@
       "license": "lfm1.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.026785+00:00",
+      "verified_at": "2026-12-21T09:51:07.605031+00:00",
       "hf_revision": "3048f2902ed66200b45e63a9610e026785fc3607",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "license_note": "LFM Open License: tilpasning tilladt under vilkår; kommerciel omsætningsgrænse.",
@@ -968,7 +968,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:39.067330+00:00",
+      "verified_at": "2026-12-21T09:51:07.683085+00:00",
       "hf_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -988,7 +988,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:39.111835+00:00",
+      "verified_at": "2026-12-21T09:51:07.773842+00:00",
       "hf_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1025,7 +1025,7 @@
         ],
         "prompt": "2E-8",
         "completion": "4E-8",
-        "checked_at": "2026-12-21T09:49:37.158263+00:00",
+        "checked_at": "2026-12-21T09:51:04.534188+00:00",
         "source_url": "https://router.huggingface.co/v1/models",
         "price_basis": "USD_per_million_tokens"
       }
@@ -1042,7 +1042,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:39.158653+00:00",
+      "verified_at": "2026-12-21T09:51:07.841690+00:00",
       "hf_revision": "9213176726f574b556790deb65791e0c5aa438b6",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1076,7 +1076,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
       "gated": true,
-      "verified_at": "2026-12-21T09:49:39.200443+00:00",
+      "verified_at": "2026-12-21T09:51:07.918416+00:00",
       "hf_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1124,7 +1124,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.288459+00:00",
+      "verified_at": "2026-12-21T09:51:08.067305+00:00",
       "hf_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1141,7 +1141,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.330883+00:00",
+      "verified_at": "2026-12-21T09:51:08.144454+00:00",
       "hf_revision": "d07744a1b69c36ce86636d90ac03c7ca710d40d4",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1172,7 +1172,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.371535+00:00",
+      "verified_at": "2026-12-21T09:51:08.217727+00:00",
       "hf_revision": "d2ff65a33fc5f72d77a65a2bc366feefd44ca320",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1217,7 +1217,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.453338+00:00",
+      "verified_at": "2026-12-21T09:51:08.373760+00:00",
       "hf_revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1234,7 +1234,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.493009+00:00",
+      "verified_at": "2026-12-21T09:51:08.444531+00:00",
       "hf_revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1251,7 +1251,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.531195+00:00",
+      "verified_at": "2026-12-21T09:51:08.507405+00:00",
       "hf_revision": "f3c06aed622e14ca0abf5115094e4fc9a9948f36",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1268,7 +1268,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/microsoft/Phi-3-small-128k-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.573241+00:00",
+      "verified_at": "2026-12-21T09:51:08.577549+00:00",
       "hf_revision": "e95b185a59a58450c9b1dd7347a9dee78f18113e",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1285,7 +1285,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.620919+00:00",
+      "verified_at": "2026-12-21T09:51:08.642915+00:00",
       "hf_revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1302,7 +1302,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.661204+00:00",
+      "verified_at": "2026-12-21T09:51:08.705558+00:00",
       "hf_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1319,7 +1319,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.703399+00:00",
+      "verified_at": "2026-12-21T09:51:08.780111+00:00",
       "hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1339,7 +1339,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.742472+00:00",
+      "verified_at": "2026-12-21T09:51:08.862033+00:00",
       "hf_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1359,7 +1359,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.784546+00:00",
+      "verified_at": "2026-12-21T09:51:08.934337+00:00",
       "hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1379,7 +1379,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.827638+00:00",
+      "verified_at": "2026-12-21T09:51:09.003670+00:00",
       "hf_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1399,7 +1399,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3-1.7B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.871951+00:00",
+      "verified_at": "2026-12-21T09:51:09.078315+00:00",
       "hf_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1419,7 +1419,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.913229+00:00",
+      "verified_at": "2026-12-21T09:51:09.156463+00:00",
       "hf_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1439,7 +1439,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.955706+00:00",
+      "verified_at": "2026-12-21T09:51:09.229626+00:00",
       "hf_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1459,7 +1459,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:39.998047+00:00",
+      "verified_at": "2026-12-21T09:51:09.295586+00:00",
       "hf_revision": "2fc06364715b967f1860aea9cf38778875588b17",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1476,7 +1476,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.042077+00:00",
+      "verified_at": "2026-12-21T09:51:09.366616+00:00",
       "hf_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1496,7 +1496,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.082620+00:00",
+      "verified_at": "2026-12-21T09:51:09.447518+00:00",
       "hf_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1516,7 +1516,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.124895+00:00",
+      "verified_at": "2026-12-21T09:51:09.518025+00:00",
       "hf_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 7.0,
@@ -1537,7 +1537,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.171372+00:00",
+      "verified_at": "2026-12-21T09:51:09.582547+00:00",
       "hf_revision": "b968826d9c46dd6066d109eabc6255188de91218",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 8.0,
@@ -1558,7 +1558,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.215164+00:00",
+      "verified_at": "2026-12-21T09:51:09.652229+00:00",
       "hf_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 8.0,
@@ -1595,7 +1595,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.255123+00:00",
+      "verified_at": "2026-12-21T09:51:09.739585+00:00",
       "hf_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 8.0,
@@ -1616,7 +1616,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.298385+00:00",
+      "verified_at": "2026-12-21T09:51:09.817704+00:00",
       "hf_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1641,10 +1641,10 @@
         "top_p"
       ],
       "nominal_parameters_b": 9.0,
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
       "live_providers": [
         "deepinfra"
-      ]
+      ],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     },
     {
       "id": "rekaai/reka-edge",
@@ -1672,7 +1672,7 @@
       "license": "llama3",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.385539+00:00",
+      "verified_at": "2026-12-21T09:51:09.974601+00:00",
       "hf_revision": "8479c2a7ee119c935b9a02c921cc2a85b698dfe8",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "supported_parameters": [
@@ -1708,7 +1708,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.425855+00:00",
+      "verified_at": "2026-12-21T09:51:10.052995+00:00",
       "hf_revision": "31b70e2e869a7173562077fd711b654946d38674",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1725,7 +1725,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.472852+00:00",
+      "verified_at": "2026-12-21T09:51:10.122285+00:00",
       "hf_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1742,7 +1742,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.512934+00:00",
+      "verified_at": "2026-12-21T09:51:10.189842+00:00",
       "hf_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1759,7 +1759,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.556979+00:00",
+      "verified_at": "2026-12-21T09:51:10.261514+00:00",
       "hf_revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1789,7 +1789,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.642127+00:00",
+      "verified_at": "2026-12-21T09:51:10.406816+00:00",
       "hf_revision": "2518b5470cae9c6752518a7b2d2cdbebcde2e622",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 1.8,
@@ -1807,7 +1807,7 @@
       "license": "apache-2.0",
       "license_status": "verified_metadata",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.683672+00:00",
+      "verified_at": "2026-12-21T09:51:10.483629+00:00",
       "hf_revision": "125aa8a93ef1467be31637a92d434fe3fb78e15f",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "nominal_parameters_b": 7.0,
@@ -1825,7 +1825,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.723521+00:00",
+      "verified_at": "2026-12-21T09:51:10.553742+00:00",
       "hf_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "live_providers": [
@@ -1845,7 +1845,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/01-ai/Yi-1.5-6B-Chat",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.768049+00:00",
+      "verified_at": "2026-12-21T09:51:10.625482+00:00",
       "hf_revision": "771924d1c83d67527d665913415d7086f11ea9c0",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1862,7 +1862,7 @@
       "eligibility": "eligible",
       "source_url": "https://huggingface.co/01-ai/Yi-1.5-9B-Chat",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.812004+00:00",
+      "verified_at": "2026-12-21T09:51:10.702949+00:00",
       "hf_revision": "1a0fc698cf883c4f5c325f026ca79f0ebd9955a5",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1892,7 +1892,7 @@
       "source_url": "https://huggingface.co/ibm-granite/granite-4.2-3b",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.893992+00:00",
+      "verified_at": "2026-12-21T09:51:10.843145+00:00",
       "hf_revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1926,7 +1926,7 @@
       "source_url": "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:40.976725+00:00",
+      "verified_at": "2026-12-21T09:51:10.975596+00:00",
       "hf_revision": "b946d40447b2b597999b9c86d44bee0b452c919f",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1943,7 +1943,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:41.074455+00:00",
+      "verified_at": "2026-12-21T09:51:11.044172+00:00",
       "hf_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1960,7 +1960,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct",
       "license": "qwen-research",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:41.115207+00:00",
+      "verified_at": "2026-12-21T09:51:11.124740+00:00",
       "hf_revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1977,7 +1977,7 @@
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507",
       "license": "apache-2.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:41.159036+00:00",
+      "verified_at": "2026-12-21T09:51:11.192395+00:00",
       "hf_revision": "768f209d9ea81521153ed38c47d515654e938aea",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
       "reason": "Ingen aktiv conversational-rute hos de valgte Hugging Face-udbydere"
@@ -1994,11 +1994,11 @@
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
       "license": "lfm1.0",
       "gated": false,
-      "verified_at": "2026-12-21T09:49:41.202075+00:00",
+      "verified_at": "2026-12-21T09:51:11.274378+00:00",
       "hf_revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
       "hardware_note": "4-bit QLoRA, korte sekvenser og batch 1 er et estimat; ikke testet på GPU.",
-      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet",
-      "live_providers": []
+      "live_providers": [],
+      "reason": "Aktiv rute mangler verificerbar tokenpris; ikke kørt inden for budgettet"
     }
   ],
   "excluded": [
